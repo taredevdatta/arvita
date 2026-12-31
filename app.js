@@ -77,7 +77,7 @@ function login(){
  <label>नाव<input id="un" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required></label>
  <label>PIN<input id="pn" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" pattern="[0-9]{4}" required></label>
  ${log.length||quiz?`<label class="ck"><input type="checkbox" id="br" checked><span>या फोनवर आधी सोडवलेल्या क्विझ माझ्याच आहेत (${log.length})</span></label>`:''}
- <p class="er" role="alert"></p><button class="btn go">लॉगिन कर</button></form></div>`;
+ <p class="er" role="alert"></p><button class="btn go">लॉगिन कर</button></form><p class="mr"><a href="#admin">पालकांसाठी: नाव आणि PIN द्या</a></p></div>`;
  const f=app.querySelector('form'),er=f.querySelector('.er'),b=f.querySelector('button');
  f.onsubmit=async e=>{e.preventDefault();b.disabled=true;er.textContent='';
   try{const x=await rpc('login',{p_name:f.un.value,p_pin:f.pn.value});if(x.error)er.textContent=ERR[x.error];else{enter({id:x.id,name:x.name,token:x.token},f.br?.checked);await sync();location.hash='home';return}}catch{er.textContent=ERR.net}
