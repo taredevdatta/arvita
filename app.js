@@ -67,20 +67,21 @@ function enter(m,bring){
  if(bring){merge(old);quiz=quiz||oq;save();saveQuiz();try{localStorage.removeItem('capsule:anon');localStorage.removeItem('capsule:anon:quiz')}catch{}}}
 function leave(){use('capsule:anon');show(false)}
 const ERR={wrong:'नाव किंवा PIN चुकला. पुन्हा बघून टाक.',locked:'खूप वेळा चुकलं. थोड्या वेळाने पुन्हा प्रयत्न कर.',name:'नाव 2 ते 20 अक्षरांचं हवं: अक्षरं, अंक, टिंब किंवा डॅश.',taken:'हे नाव आधीच आहे. दुसरं निवडा.',full:'200 नावं झाली आहेत.',none:'हे नाव सापडलं नाही.',net:'जोडता आलं नाही. इंटरनेट बघून पुन्हा प्रयत्न कर.'};
+const to=h=>{if(location.hash=='#'+h)show();else location.hash=h};
 function login(){
  if(!CLOUD)return home();
  if(me){app.innerHTML=`<div class="res"><h1>${esc(me.name)}</h1><section class="panel"><p id="sync" role="status">${stateText()}</p><p>दुसऱ्या फोनवरही याच नावाने आणि PIN ने लॉगिन कर. प्रगती तिथे दिसेल.</p><div class="row" style="margin-top:16px"><a class="btn" href="#home">आजच्या पानावर जा</a><button class="btn line" id="out">लॉगआउट</button></div></section></div>`;
   app.querySelector('#out').onclick=async()=>{await sync();const m=me;if(!m)return;
    if(state!='ok'){const e=app.querySelector('#sync');e.textContent='इंटरनेट नाही, म्हणून अजून साठवलं नाही. इंटरनेट आल्यावर लॉगआउट कर.';return}
-   me=null;ls.set('capsule:login',null);state='';rpc('logout',{p_token:m.token}).catch(()=>{});use('capsule:anon');location.hash='home'};return}
+   me=null;ls.set('capsule:login',null);state='';rpc('logout',{p_token:m.token}).catch(()=>{});use('capsule:anon');to('home')};return}
  app.innerHTML=`<div class="res"><h1>लॉगिन</h1><form class="panel lg"><p>${state=='expired'?'PIN बदलला आहे. नवीन PIN टाकून पुन्हा लॉगिन कर.':'तुला दिलेलं नाव आणि 4 अंकी PIN टाक. मग कुठल्याही फोनवर तुझी प्रगती दिसेल.'}</p>
  <label>नाव<input id="un" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required></label>
  <label>PIN<input id="pn" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" pattern="[0-9]{4}" required></label>
  ${log.length||quiz?`<label class="ck"><input type="checkbox" id="br" checked><span>या फोनवर आधी सोडवलेल्या क्विझ माझ्याच आहेत (${log.length})</span></label>`:''}
- <p class="er" role="alert"></p><button class="btn go">लॉगिन कर</button></form><p class="mr"><a href="#admin">पालकांसाठी: नाव आणि PIN द्या</a></p></div>`;
+ <p class="er" role="alert"></p><button class="btn go">लॉगिन कर</button></form><section class="panel"><h2>पालकांसाठी</h2><p>मुलाचं नाव अजून जोडलं नसेल तर आधी इथून नाव आणि PIN द्या.</p><a class="btn line" href="#admin" style="margin-top:14px">नाव आणि PIN द्या</a></section></div>`;
  const f=app.querySelector('form'),er=f.querySelector('.er'),b=f.querySelector('button');
  f.onsubmit=async e=>{e.preventDefault();b.disabled=true;er.textContent='';
-  try{const x=await rpc('login',{p_name:f.un.value,p_pin:f.pn.value});if(x.error)er.textContent=ERR[x.error];else{enter({id:x.id,name:x.name,token:x.token},f.br?.checked);await sync();location.hash='home';return}}catch{er.textContent=ERR.net}
+  try{const x=await rpc('login',{p_name:f.un.value,p_pin:f.pn.value});if(x.error)er.textContent=ERR[x.error];else{enter({id:x.id,name:x.name,token:x.token},f.br?.checked);await sync();to('home');return}}catch{er.textContent=ERR.net}
   b.disabled=false}}
 let pass='';
 function admin(x){
@@ -191,7 +192,6 @@ function home(){
  <div class="stats"><div><span class="num">${st}</span>दिवसांचा स्ट्रीक</div><div><span class="num">${Math.max(0,...log.map(a=>a.run))}</span>सलग बरोबर उत्तरं</div><div><span class="num">${stars()}</span>स्टार (${ORDER.length*3} पैकी)</div><div><span class="num">${doneN}/${ORDER.length}</span>कॅप्सूल पूर्ण</div></div>
  <h2>आठवडा ${week+1}</h2><ul class="track">${LIST.map(c=>`<li class="sub-${c[0]} ${passed(c)?'done':''} ${!passed(c)&&unlocked(c)?'now':''}">${unlocked(c)?`<a href="#c-${c}" aria-label="${name(c)}${passed(c)?', पूर्ण':''}">${SUBJECTS[c[0]].mr[0]=='आ'?'जग':{m:'गणित',e:'Eng',a:'कला',p:'खेळ'}[c[0]]} ${c.slice(1)}</a>`:`<span aria-label="${name(c)}, बंद">${{m:'गणित',e:'Eng',w:'जग',a:'कला',p:'खेळ'}[c[0]]} ${c.slice(1)}</span>`}</li>`).join('')}</ul>
  ${doneN==ORDER.length?`<p class="mr" style="margin-top:18px"><b>शाब्बास! तयार असलेले सगळे आठवडे पूर्ण.</b>${WEEKS.length<16?' पुढच्या आठवड्याच्या कॅप्सूल अजून तयार व्हायच्या आहेत.':''}</p>`:''}
-${CLOUD?`<p class="row mr" style="margin-top:22px">${me?`<b>${esc(me.name)}</b><a class="btn line" href="#login">खातं</a>`:'<b>दुसऱ्या फोनवरही प्रगती हवी?</b><a class="btn line" href="#login">लॉगिन कर</a>'}</p>`:''}
  <p class="foot">धडे आणि प्रश्न NCERT इयत्ता 5 वीच्या पुस्तकांवर आधारित, नव्या शब्दांत लिहिलेले आहेत. मूळ धडा पुस्तकातूनच वाच.</p>`;
  const wk=app.querySelector('.weeks [aria-pressed=true]');wk.parentNode.scrollLeft=wk.offsetLeft-90;
  app.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{day=+b.dataset.day;home();app.querySelector(`[data-day="${day}"]`).focus()});
@@ -280,8 +280,10 @@ function progress(){
 function plan(){
  app.innerHTML=`<h1 style="margin-block:12px 8px">16 आठवड्यांचा तक्ता</h1><p style="margin-bottom:18px">192 कॅप्सूल. ${WEEKS.length<16?`पहिले ${WEEKS.length} आठवडे इथे तयार आहेत, बाकीचे पुढे येतील.`:'सगळे 16 आठवडे तयार आहेत.'}</p>${PLAN.map((w,i)=>`<details ${i==(week??0)?'open':''}><summary>आठवडा ${i+1}<small>${i<WEEKS.length?'तयार':'पुढे येणार'}</small></summary><dl>${w.map((d,j)=>`<dt>${DAYF[j]}</dt><dd>${d.map(x=>`<span>${esc(x)}</span>`).join('')}</dd>`).join('')}</dl></details>`).join('')}`}
 
+const NAV=document.querySelector('nav').innerHTML;
 function show(move=true){
- const h=location.hash.slice(1)||'home';
+ let h=location.hash.slice(1)||'home';
+ if(CLOUD){if(!me&&h!='admin')h='login';document.querySelector('nav').innerHTML=(me?NAV:'')+(me?'<a href="#login">खातं</a>':'<a href="#login">लॉगिन</a>')}
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(h=='quiz')quizPage();else if(h.startsWith('c-'))lesson(h.slice(2));else if(h=='progress')progress();else if(h=='plan')plan();else if(h=='login')login();else if(h=='admin')admin();else home();
  if(move){scrollTo(0,0);app.focus({preventScroll:true})}}
