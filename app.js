@@ -24,7 +24,7 @@ function bestRun(ans){let b=0,r=0;for(const x of ans){r=x.ok?r+1:0;b=Math.max(b,
 function merge(list){const m=new Map(log.map(a=>[a.id,a]));for(const x of list||[]){const a=clean(x);if(a)m.set(a.id,a)}log=[...m.values()].sort((a,b)=>a.at-b.at)}
 const save=()=>ls.set(KEY,log);
 const saveQuiz=()=>ls.set(KEY+':quiz',quiz);
-const push=a=>db&&db.doc(base+'/'+a.id).set({id:a.id,c:a.c,at:a.at,ans:a.ans,read:a.read}).catch(()=>{});
+const push=a=>me?sync():db&&db.doc(base+'/'+a.id).set({id:a.id,c:a.c,at:a.at,ans:a.ans,read:a.read}).catch(()=>{});
 async function connect(){
  try{
   const [d,u]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);if(!d||!u)return;
@@ -38,6 +38,67 @@ async function connect(){
   if(/^#?(home|progress|plan)?$/.test(location.hash))show(false);
  }catch{}
 }
+
+/* ---------- login on the public site: the parent gives a name and PIN, progress follows the name ---------- */
+const CLOUD=window.CLOUD?.url&&!window.claude?window.CLOUD:null;
+let me=CLOUD?ls.get('capsule:login'):null,syncing=null,again=false,state='';
+async function rpc(f,body){
+ const x=await fetch(CLOUD.url+'/rest/v1/rpc/study_'+f,{method:'POST',headers:{apikey:CLOUD.key,'content-type':'application/json'},body:JSON.stringify(body)});
+ if(!x.ok)throw Error(x.status);return x.status==204?null:x.json()}
+const keyOf=m=>'capsule:s'+m.id;
+function sync(){
+ if(!me)return;if(syncing){again=true;return syncing}
+ return syncing=(async()=>{
+  try{do{again=false;
+   const m=me,K=keyOf(m),c=ls.get(K+':sync')||{seq:0,sent:[]},sent=new Set(c.sent),mine=log.filter(a=>!sent.has(a.id)),out=mine.slice(0,100);
+   const x=await rpc('sync',{p_token:m.token,p_rows:out.map(a=>({id:a.id,c:a.c,at:a.at,ans:a.ans,read:a.read})),p_since:c.seq});
+   if(me!==m)return;
+   if(x.error){me=null;ls.set('capsule:login',null);state='expired';leave();return}
+   merge(x.rows);save();out.forEach(a=>sent.add(a.id));x.rows.forEach(a=>sent.add(a.id));
+   ls.set(K+':sync',{seq:x.seq,sent:[...sent]});state='ok';if(mine.length>out.length)again=true;
+   if(x.rows.some(a=>!out.some(o=>o.id==a.id)))refresh();
+  }while(again&&me)}catch{state='offline'}finally{syncing=null;const e=document.getElementById('sync');if(e)e.textContent=stateText()}
+ })()}
+const refresh=()=>{if(/^#?(home|progress|plan)?$/.test(location.hash))show(false)};
+const stateText=()=>state=='ok'?'प्रगती साठवली आहे.':state=='offline'?'इंटरनेट नाही. प्रगती या फोनवर आहे, इंटरनेट आलं की आपोआप साठेल.':'प्रगती साठवत आहे…';
+function use(k){KEY=k;log=[];quiz=null;last=null;day=null;week=null;auto=true;merge(ls.get(KEY));quiz=ls.get(KEY+':quiz')}
+function enter(m,bring){
+ const old=log,oq=quiz;me=m;ls.set('capsule:login',m);use(keyOf(m));state='';
+ if(bring){merge(old);quiz=quiz||oq;save();saveQuiz();try{localStorage.removeItem('capsule:anon');localStorage.removeItem('capsule:anon:quiz')}catch{}}}
+function leave(){use('capsule:anon');show(false)}
+const ERR={wrong:'नाव किंवा PIN चुकला. पुन्हा बघून टाक.',locked:'खूप वेळा चुकलं. थोड्या वेळाने पुन्हा प्रयत्न कर.',name:'नाव 2 ते 20 अक्षरांचं हवं: अक्षरं, अंक, टिंब किंवा डॅश.',taken:'हे नाव आधीच आहे. दुसरं निवडा.',full:'200 नावं झाली आहेत.',none:'हे नाव सापडलं नाही.',net:'जोडता आलं नाही. इंटरनेट बघून पुन्हा प्रयत्न कर.'};
+function login(){
+ if(!CLOUD)return home();
+ if(me){app.innerHTML=`<div class="res"><h1>${esc(me.name)}</h1><section class="panel"><p id="sync" role="status">${stateText()}</p><p>दुसऱ्या फोनवरही याच नावाने आणि PIN ने लॉगिन कर. प्रगती तिथे दिसेल.</p><div class="row" style="margin-top:16px"><a class="btn" href="#home">आजच्या पानावर जा</a><button class="btn line" id="out">लॉगआउट</button></div></section></div>`;
+  app.querySelector('#out').onclick=async()=>{await sync();const m=me;if(!m)return;
+   if(state!='ok'){const e=app.querySelector('#sync');e.textContent='इंटरनेट नाही, म्हणून अजून साठवलं नाही. इंटरनेट आल्यावर लॉगआउट कर.';return}
+   me=null;ls.set('capsule:login',null);state='';rpc('logout',{p_token:m.token}).catch(()=>{});use('capsule:anon');location.hash='home'};return}
+ app.innerHTML=`<div class="res"><h1>लॉगिन</h1><form class="panel lg"><p>${state=='expired'?'PIN बदलला आहे. नवीन PIN टाकून पुन्हा लॉगिन कर.':'तुला दिलेलं नाव आणि 4 अंकी PIN टाक. मग कुठल्याही फोनवर तुझी प्रगती दिसेल.'}</p>
+ <label>नाव<input id="un" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required></label>
+ <label>PIN<input id="pn" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" pattern="[0-9]{4}" required></label>
+ ${log.length||quiz?`<label class="ck"><input type="checkbox" id="br" checked><span>या फोनवर आधी सोडवलेल्या क्विझ माझ्याच आहेत (${log.length})</span></label>`:''}
+ <p class="er" role="alert"></p><button class="btn go">लॉगिन कर</button></form></div>`;
+ const f=app.querySelector('form'),er=f.querySelector('.er'),b=f.querySelector('button');
+ f.onsubmit=async e=>{e.preventDefault();b.disabled=true;er.textContent='';
+  try{const x=await rpc('login',{p_name:f.un.value,p_pin:f.pn.value});if(x.error)er.textContent=ERR[x.error];else{enter({id:x.id,name:x.name,token:x.token},f.br?.checked);await sync();location.hash='home';return}}catch{er.textContent=ERR.net}
+  b.disabled=false}}
+let pass='';
+function admin(x){
+ if(!CLOUD)return home();
+ if(!x){app.innerHTML=`<div class="res"><h1>विद्यार्थ्यांची नावं</h1><form class="panel lg"><p>हे पान पालकांसाठी आहे.</p><label>पालकांचा पासवर्ड<input id="ap" type="password" autocomplete="current-password" required></label><p class="er" role="alert"></p><button class="btn">उघडा</button></form></div>`;
+  const f=app.querySelector('form');f.onsubmit=e=>{e.preventDefault();pass=f.ap.value.trim();ask('list')};return}
+ app.innerHTML=`<div class="res"><h1>विद्यार्थ्यांची नावं</h1>${x.pin?`<section class="panel pin"><p><b>${esc(x.name)}</b> साठी PIN</p><p class="num">${x.pin}</p><p>हा आत्ता लिहून ठेवा, पुन्हा दिसणार नाही. विसरल्यास नवीन PIN देता येतो.</p></section>`:''}
+ <form class="panel lg"><label>नवीन नाव<input id="nn" autocapitalize="none" autocomplete="off" maxlength="20" required></label><p>टोपणनाव द्या, पूर्ण नाव नको.</p><p class="er" role="alert"></p><button class="btn go">नाव जोडा</button></form>
+ <section class="panel"><h2>${x.list.length} नावं</h2>${x.list.map(l=>`<div class="who"><div><b>${esc(l.name)}</b><small>${l.n} क्विझ${l.last?` · शेवटची ${new Date(+l.last).toLocaleDateString('mr-IN',{day:'numeric',month:'long',numberingSystem:'latn'})}`:''}</small></div><div class="row"><button class="btn line" data-pin="${esc(l.name)}">नवीन PIN</button><button class="btn line" data-del="${esc(l.name)}">काढा</button></div></div>`).join('')||'<p>अजून एकही नाव नाही.</p>'}</section></div>`;
+ const f=app.querySelector('form');f.onsubmit=e=>{e.preventDefault();ask('add',f.nn.value)};
+ // second tap confirms: both steps cut something off
+ const twice=(b,t,go)=>b.onclick=()=>{if(b.dataset.sure)go();else{b.dataset.sure=1;b.textContent=t}};
+ app.querySelectorAll('[data-pin]').forEach(b=>twice(b,'नक्की? जुना PIN बंद होईल',()=>ask('pin',b.dataset.pin)));
+ app.querySelectorAll('[data-del]').forEach(b=>twice(b,'नक्की? सगळी प्रगती जाईल',()=>ask('delete',b.dataset.del)))}
+async function ask(d,n){
+ const er=app.querySelector('.er'),bs=[...app.querySelectorAll('button')];bs.forEach(b=>b.disabled=true);er.textContent='';
+ try{const x=await rpc('admin',{p_pass:pass,p_do:d,p_name:n??null});if(!x.error){admin(x);scrollTo(0,0);return}er.textContent=x.error=='wrong'?'पासवर्ड चुकला.':ERR[x.error]||ERR.net}catch{er.textContent=ERR.net}
+ bs.forEach(b=>b.disabled=false)}
 
 /* ---------- what the attempts say ---------- */
 const tries=c=>log.filter(a=>a.c==c);
@@ -130,6 +191,7 @@ function home(){
  <div class="stats"><div><span class="num">${st}</span>दिवसांचा स्ट्रीक</div><div><span class="num">${Math.max(0,...log.map(a=>a.run))}</span>सलग बरोबर उत्तरं</div><div><span class="num">${stars()}</span>स्टार (${ORDER.length*3} पैकी)</div><div><span class="num">${doneN}/${ORDER.length}</span>कॅप्सूल पूर्ण</div></div>
  <h2>आठवडा ${week+1}</h2><ul class="track">${LIST.map(c=>`<li class="sub-${c[0]} ${passed(c)?'done':''} ${!passed(c)&&unlocked(c)?'now':''}">${unlocked(c)?`<a href="#c-${c}" aria-label="${name(c)}${passed(c)?', पूर्ण':''}">${SUBJECTS[c[0]].mr[0]=='आ'?'जग':{m:'गणित',e:'Eng',a:'कला',p:'खेळ'}[c[0]]} ${c.slice(1)}</a>`:`<span aria-label="${name(c)}, बंद">${{m:'गणित',e:'Eng',w:'जग',a:'कला',p:'खेळ'}[c[0]]} ${c.slice(1)}</span>`}</li>`).join('')}</ul>
  ${doneN==ORDER.length?`<p class="mr" style="margin-top:18px"><b>शाब्बास! तयार असलेले सगळे आठवडे पूर्ण.</b>${WEEKS.length<16?' पुढच्या आठवड्याच्या कॅप्सूल अजून तयार व्हायच्या आहेत.':''}</p>`:''}
+${CLOUD?`<p class="row mr" style="margin-top:22px">${me?`<b>${esc(me.name)}</b><a class="btn line" href="#login">खातं</a>`:'<b>दुसऱ्या फोनवरही प्रगती हवी?</b><a class="btn line" href="#login">लॉगिन कर</a>'}</p>`:''}
  <p class="foot">धडे आणि प्रश्न NCERT इयत्ता 5 वीच्या पुस्तकांवर आधारित, नव्या शब्दांत लिहिलेले आहेत. मूळ धडा पुस्तकातूनच वाच.</p>`;
  const wk=app.querySelector('.weeks [aria-pressed=true]');wk.parentNode.scrollLeft=wk.offsetLeft-90;
  app.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{day=+b.dataset.day;home();app.querySelector(`[data-day="${day}"]`).focus()});
@@ -221,8 +283,10 @@ function plan(){
 function show(move=true){
  const h=location.hash.slice(1)||'home';
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(h=='quiz')quizPage();else if(h.startsWith('c-'))lesson(h.slice(2));else if(h=='progress')progress();else if(h=='plan')plan();else home();
+ if(h=='quiz')quizPage();else if(h.startsWith('c-'))lesson(h.slice(2));else if(h=='progress')progress();else if(h=='plan')plan();else if(h=='login')login();else if(h=='admin')admin();else home();
  if(move){scrollTo(0,0);app.focus({preventScroll:true})}}
 addEventListener('hashchange',()=>show());
-merge(ls.get(KEY));quiz=ls.get(KEY+':quiz');show(false);connect();
+if(me)KEY=keyOf(me);
+merge(ls.get(KEY));quiz=ls.get(KEY+':quiz');show(false);connect();sync();
+addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 }
