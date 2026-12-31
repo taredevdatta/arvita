@@ -1,0 +1,260 @@
+// Week 12
+addWeek(12);
+const cells=(x,y,s,list,fill)=>list.map(([c,r])=>`<rect x="${x+c*s}" y="${y+r*s}" width="${s}" height="${s}" fill="${fill}" stroke="${K}" stroke-width="2"/>`).join('');
+const box=(c,r)=>[...Array(c*r)].map((_,i)=>[i%c,Math.floor(i/c)]);
+cap('m45','Making symmetrical designs','सममित नक्षी बनवणे','139–141',[
+S('Designs that turn',['A design with 4 equal arms looks the same after every <b>quarter turn</b>. In one full turn it looks the same <b>4 times</b>.','An equilateral triangle looks the same 3 times in a full turn, a square 4 times.'],'4 सारखे हात असलेली नक्षी पूर्ण फेरीत 4 वेळा तशीच दिसते. समभुज त्रिकोण 3 वेळा, चौरस 4 वेळा.',()=>svg('Triangle 3 times, square 4 times, hexagon 6 times',150,`${reg(70,66,46,3,-Math.PI/2,SUN)}${reg(200,66,50,4,Math.PI/4,'#8fb6ff')}${reg(330,66,46,6,0,'#9ddb8f')}${tx(70,138,'3 times',{z:16})}${tx(200,138,'4 times',{z:16})}${tx(330,138,'6 times',{z:16})}`,'#fff')),
+S('Three kinds of design',['<b>Only reflection</b>: a heart, a leaf, the letter A. <b>Only rotation</b>: a firki, the letters S and N. <b>Both</b>: a square, a flower with equal petals, the letter H.'],'फक्त आरसा: बदाम, पान. फक्त वळण: भिरभिरं, S. दोन्ही: चौरस, फूल, H.',tab('Kinds of symmetry',[['Design','Mirror','Turn'],['heart','yes','no'],['firki','no','yes'],['square','yes','yes'],['your hand','no','no']])),
+S('Block print of Rajasthan',['In Rajasthan artists carve a design on a <b>wooden block</b>, dip it in colour and press it on cloth.','Print one block <b>4 times</b> and turn it a quarter each time. The big design now has rotational symmetry!'],'राजस्थानची ठसेछपाई: एक ठसा पाव-पाव वळण देत 4 वेळा उमटवला की फिरती नक्षी तयार होते.',()=>svg('One block, and the same block printed four times with quarter turns',160,(()=>{const b='<path d="M2 2H56V56H2z" fill="#fff3d1" stroke="#221f3a" stroke-width="2"/><path d="M6 52Q8 10 50 8Q48 48 6 52z" fill="#ee4b3a"/><circle cx="16" cy="18" r="7" fill="#2f6fe0"/>';return`<g transform="translate(50 50)">${b}</g><path d="M134 80H186" stroke="${K}" stroke-width="4"/><path d="M184 70l16 10l-16 10z" fill="${K}"/><g transform="translate(288 80)">${[0,90,180,270].map(a=>`<g transform="rotate(${a})"><g transform="translate(-58 -58)">${b}</g></g>`).join('')}</g>${tx(79,134,'one block',{z:15})}`})(),'#fff')),
+S('Colour matters too',['A square cut into 4 small squares: colour <b>opposite corners</b> alike, and it looks the same after a half turn. Colour all four alike, and it looks the same after every quarter turn.'],'समोरासमोरचे कोपरे सारखे रंगवले तर अर्ध्या वळणाला तसंच दिसतं.')],
+'Cut a potato or lady’s finger in half with an adult’s help. Dip it in colour and print a design with a quarter turn.',[
+mc(0,'How many times does a square look the same in one full turn?',['4','2','1','8'],'After every quarter turn.'),
+fl(0,'An equilateral triangle looks the same ___ times in a full turn.','3|three','Three equal sides.'),
+fl(0,'A design looks the same after every quarter turn. In a full turn that is ___ times.','4|four','4 × 90° = 360°'),
+mc(1,'Which has only reflection symmetry?',['a heart','a firki','a square','the letter S'],'Fold it down the middle.'),
+mc(1,'Which has both kinds of symmetry?',['the letter H','the letter A','the letter S','a heart'],'Mirror lines and a half turn.'),
+fl(2,'To make a turning design, print one block 4 times and turn it a ___ each time.','quarter|quarter turn|90 degrees|90','4 quarter turns make a full turn.'),
+mc(2,'Block printing is a famous craft of which state?',['Rajasthan','Kerala','Goa','Sikkim'],'Bright cloth from Jaipur, Bagru and Sanganer.'),
+fl(3,'If opposite corners have the same colour, a 2 by 2 square looks the same after a ___ turn.','half','180°'),
+ma(0,'Match the shape with how many times it looks the same in a full turn.',[['equilateral triangle','3'],['square','4'],['regular hexagon','6'],['rectangle (not a square)','2']],'Count the equal positions.'),
+ma(1,'Match the design with its symmetry.',[['leaf','mirror only'],['firki','turn only'],['round flower','both'],['left hand','none']],'Fold and turn in your mind.'),
+or(2,'Make a block print in order.',['Carve a design on the block','Dip it in colour','Press it on the cloth','Lift it and let it dry'],'Press evenly.'),
+so(1,'Does it have a mirror line?',['Yes','No'],['butterfly','letter M','heart'],['letter S','firki','letter N'],'Fold it.'),
+ju(2,'Unscramble: a repeated design.','PATTERN','See it on cloth and rangoli.'),
+cr(2,'Design crossword',[["BLOCK","A carved piece of wood for printing"],["PRINT","Press a design on cloth"],["CLOTH","Shirts are made of it"],["COLOUR","Red or blue is a …"]],'Symmetry is beautiful.')],
+{r:[['पूर्ण फेरीत किती वेळा','triangle 3, square 4, hexagon 6'],['वळणाचा कोन','360° ÷ number of times']]});
+
+cap('e34','Listening and the Neem Tree','ऐकणे, The Neem Tree उतारा','101–104',[
+S('Listen, then answer',['Listen to the <b>whole</b> story once. The second time, listen for <b>who</b>, <b>where</b> and <b>why</b>. Then answer in your own words.','The book’s story tells how Naren, who became Swami Vivekananda, sat with his teacher Sri Ramakrishna and tried to keep his mind still.'],'आधी पूर्ण ऐक. दुसऱ्यांदा who, where, why साठी ऐक. मग स्वतःच्या शब्दांत उत्तर दे.'),
+S('The helpful neem',['Neem is used in medicines. People clean their teeth with neem <b>twigs</b>. The smoke of dry leaves drives away mosquitoes. Dry leaves in clothes and rice keep insects away.'],'कडुलिंब: औषध, दातण, धुराने डास पळतात, धान्यात आणि कपड्यांत ठेवलं की कीड लागत नाही.',()=>svg('Neem tree and its uses',170,`<rect y="146" width="400" height="24" fill="${GRN}"/>${tree(200,150,2)}${em(56,62,'💊',34)}${tx(56,84,'medicine',{z:14})}${em(56,120,'🪥',28)}${tx(56,142,'toothbrush',{z:14})}${em(342,62,'🦟',34)}${tx(342,84,'no mosquitoes',{z:14})}${em(342,120,'🌾',28)}${tx(342,142,'safe grain',{z:14})}`)),
+S('Find the answer in the passage',['First read the question. Find its <b>key word</b> in the passage. Read the line before it and after it. Then write a full sentence.','“What is a twig?” → A twig is a thin, short stick of a tree.'],'प्रश्नातला मुख्य शब्द उताऱ्यात शोध. आजूबाजूच्या ओळी वाच. पूर्ण वाक्यात उत्तर लिही.',flow('Answer from a passage',[['❓','Read the|question'],['🔑','Find the|key word'],['👀','Read the|lines near it'],['✍️','Write a full|sentence']])),
+S('Spot the difference',['When you compare two pictures, look at one part at a time: sky, trees, people, animals. Say: “In the first picture there <b>is</b> … but in the second there <b>are</b> …”'],'दोन चित्रांची तुलना: एकेक भाग बघ. एक असेल तर is, अनेक असतील तर are.')],
+'Ask an elder about three uses of the neem tree in your home. Write them in English.',[
+mc(0,'What should you do when you hear a story for the first time?',['Listen to the whole of it','Write every word','Talk to a friend','Answer at once'],'Get the main idea.'),
+fl(0,'Naren later became Swami ___.','Vivekananda','His teacher was Sri Ramakrishna.'),
+mc(1,'Why do people put dry neem leaves in rice?',['To keep insects away','To colour it','To make it sweet','To cook it faster'],'Insects do not like neem.'),
+fl(1,'A thin, small stick of a tree is a ___.','twig','People clean their teeth with a neem twig.'),
+fl(1,'The smoke of dry neem leaves drives away ___.','mosquitoes|mosquitos|mosquito','They spread diseases.'),
+mc(2,'What do you look for first in the passage?',['The key word of the question','The longest word','The last line','The page number'],'It shows you the place.'),
+mc(2,'“The insects vanish.” Vanish means …',['disappear','grow','sing','sleep'],'They are gone.'),
+fl(3,'In the first picture there ___ three birds. (is / are)','are','Three: more than one.'),
+ma(1,'Match the use with the part of the neem.',[['cleaning teeth','twig'],['driving away mosquitoes','smoke of dry leaves'],['resting in summer','shade'],['medicine','bark and leaves']],'The whole tree helps.'),
+ma(2,'Match the question word with the kind of answer.',[['Who','a person'],['Where','a place'],['When','a time'],['Why','a reason']],'Know what to look for.'),
+or(2,'Answer a question from a passage.',['Read the question','Find the key word','Read the lines near it','Write a full sentence'],'Step by step.'),
+so(3,'is or are?',['There is …','There are …'],['a tree','one dog'],['two boys','many flowers','five kites'],'One or many?'),
+ju(1,'Unscramble: neem is used to make this for sick people.','MEDICINE','It may taste bitter.'),
+cr(1,'Neem crossword',[["NEEM","A tree with bitter leaves"],["LEAF","Green part of a plant"],["SHADE","A cool place under a tree"],["TEETH","Clean them twice a day"]],'A doctor in the yard.')]);
+
+cap('w34','Weaving: in nature and by hand','विणकाम, निसर्गातली वीण','131–134',[
+S('Nature’s weavers',['The male <b>baya weaver</b> makes a hanging nest. He weaves grass over and under to make it strong. Young birds make rough nests first and learn. <b>Spiders</b> spin webs.'],'सुगरण (baya) गवत वर-खाली विणून लटकतं घरटं बांधतो. कोळी जाळं विणतो.',()=>svg('Baya weaver nests hanging from a branch',170,`<path d="M0 26Q200 6 400 30" stroke="${BRN}" stroke-width="12" fill="none"/>${[[90,22],[210,18],[320,24]].map(([x,y],i)=>`${seg(`M${x} ${y}V${y+24}`,'#8a7a2e',4)}<path d="M${x} ${y+20}q-34 26 -28 58q6 20 26 20q-2 14 4 26l12 0q-2 -14 0 -28q18 -10 16 -34q-4 -26 -30 -42z" fill="#d9b44a" stroke="#8a7a2e" stroke-width="3"/>${[34,46,58,70].map(k=>seg(`M${x-20} ${y+k+4}q22 8 44 -2`,'#a98a2c',2)).join('')}`).join('')}${em(150,120,'🐦',34)}${em(266,124,'🐤',26)}`)),
+S('Over, under, over, under',['One set of threads goes up and down (<b>warp</b>). The other goes left and right (<b>weft</b>). Cross them over and under, and you get cloth, a mat or a basket.'],'उभे धागे = ताणा (warp), आडवे = बाणा (weft). वर-खाली ओवले की कापड.',()=>svg('Weaving blue and yellow strips over and under',170,(()=>{let o='';for(let c=0;c<6;c++)o+=`<rect x="${92+c*38}" y="8" width="28" height="154" fill="${BLU}" stroke="${K}" stroke-width="2"/>`;for(let r=0;r<4;r++)for(let c=-1;c<7;c++)if((r+c)%2===0||c<0||c>5)o+=`<rect x="${87+c*38}" y="${18+r*36}" width="38" height="26" fill="${SUN}" stroke="${K}" stroke-width="2"/>`;return o})(),'#fff')),
+S('The loom',['Handloom cloth is made by hand on a <b>loom</b>. People in India knew weaving more than 4,000 years ago. Mills with big machines make cloth quickly.','Indian <b>muslin</b> was so fine that a whole saree could go through a ring.'],'हातमागावर (loom) हाताने कापड विणतात. भारतात 4,000 वर्षांपूर्वीपासून. मलमल अंगठीतून जायची!'),
+S('Weaves of India',['<b>Paithani</b> from Maharashtra, <b>Kanjeevaram</b> silk from Tamil Nadu, <b>Pashmina</b> from Kashmir, <b>Ikat</b> from Odisha and Gujarat. Weaving gives work to lakhs of families.'],'पैठणी महाराष्ट्राची, कांजीवरम तमिळनाडूची, पश्मिना काश्मीरची, इकत ओडिशा-गुजरातची.',tab('Famous weaves',[['Weave','Place'],['Paithani','Maharashtra'],['Kanjeevaram','Tamil Nadu'],['Pashmina','Kashmir'],['Ikat','Odisha, Gujarat']]))],
+'Weave a small mat from strips of old newspaper: over, under, over, under.',[
+mc(0,'Which bird weaves a hanging nest?',['Baya weaver','Crow','Pigeon','Owl'],'The male bird weaves it from grass.'),
+fl(0,'A ___ spins a web to catch insects.','spider','It has eight legs.'),
+mc(1,'How do we weave?',['Over and under','Only over','With glue','By cutting'],'The threads hold one another.'),
+fl(1,'Weaving needs two sets of threads: one up and down, the other from ___ to right.','left','Warp and weft.'),
+mc(2,'What is a loom?',['A machine or frame for weaving','A kind of cotton','A needle','A bird'],'Handloom cloth is made on it.'),
+fl(2,'Cloth made by hand on a loom is called ___ cloth.','handloom','It needs no electricity.'),
+mc(3,'Paithani sarees come from …',['Maharashtra','Kashmir','Assam','Punjab'],'From the town of Paithan.'),
+fl(3,'Pashmina shawls come from ___.','Kashmir|Ladakh','Soft and very warm.'),
+ma(3,'Match the weave with its state.',[['Paithani','Maharashtra'],['Kanjeevaram','Tamil Nadu'],['Pashmina','Kashmir'],['Patola','Gujarat']],'Every region has its own.'),
+ma(0,'Match the maker with the thing.',[['baya weaver','hanging nest'],['spider','web'],['weaver at the loom','cloth'],['basket maker','bamboo basket']],'All of them weave.'),
+or(1,'Make a paper mat in order.',['Cut strips of two colours','Fix one set side by side','Weave the other over and under','Push the strips close','Stick the ends'],'Then try a basket.'),
+so(1,'Woven or not woven?',['Woven','Not woven'],['mat','basket','cotton shirt'],['glass','steel plate','plastic bottle'],'Look for the criss-cross.'),
+ju(2,'Unscramble: a person who makes cloth on a loom.','WEAVER','Lakhs of them live in India.'),
+cr(1,'Weaving crossword',[["LOOM","Cloth is woven on it"],["THREAD","Long and thin, for weaving"],["NEST","A bird’s home"],["MAT","We sit on it"]],'Over and under!')]);
+
+cap('m46','Perimeter and area','परिमिती आणि क्षेत्रफळाची ओळख','142–144',[
+S('Around the edge',['Grandmother puts lace all around a quilt. The length of the border is the <b>perimeter</b>. Add all the sides.','A rectangle 8 cm by 5 cm: 8 + 5 + 8 + 5 = <b>26 cm</b>.'],'कडेची एकूण लांबी = परिमिती. सगळ्या बाजूंची बेरीज.',()=>svg('Rectangle 8 cm by 5 cm with border',150,`<rect x="110" y="22" width="180" height="100" fill="#fff3d1" stroke="${RED}" stroke-width="7" stroke-dasharray="12 5"/>${tx(200,16,'8 cm',{z:15})}${tx(200,144,'8 cm',{z:15})}${tx(76,78,'5 cm',{z:15})}${tx(324,78,'5 cm',{z:15})}${tx(200,80,'26 cm around',{z:16})}`,'#fff')),
+S('Covering the inside',['How many patches cover the rug? The space inside a shape is its <b>area</b>.','Border → perimeter. Covering → area.'],'आतली झाकलेली जागा = क्षेत्रफळ. कड = परिमिती.'),
+S('Shapes that tile',['Squares, rectangles and triangles cover a table without <b>gaps</b> or <b>overlaps</b>. They tile. Circles leave gaps.','So we do not measure area with circles.'],'चौरस, आयत, त्रिकोण जागा न सोडता बसतात. वर्तुळांमधे फटी राहतात.',()=>svg('Squares cover without gaps, circles leave gaps',150,`${cells(40,14,28,box(5,4),'#8fb6ff')}${[...Array(20)].map((_,i)=>`<circle cx="${234+(i%5)*28}" cy="${28+Math.floor(i/5)*28}" r="14" fill="${SUN}" stroke="${K}" stroke-width="2"/>`).join('')}${tx(110,146,'no gaps',{z:15})}${tx(290,146,'gaps!',{z:15})}`,'#fff')),
+S('Same size of tile',['8 big tiles or 32 small tiles can cover the same desk. To compare two areas we must use the <b>same unit</b>. A square with sides of 1 unit is the best one.'],'तुलना करताना फरशी सारख्याच आकाराची हवी. म्हणून 1 एककाचा चौरस वापरतात.')],
+'Cover your notebook with matchboxes or erasers of one size. How many are needed? Measure its border too.',[
+G(()=>{const a=rnd(6,20),b=rnd(2,a-1);return fl(0,`A rectangle is ${a} cm long and ${b} cm wide. Its perimeter is ___ cm.`,2*(a+b),`${a} + ${b} + ${a} + ${b}`)}),
+G(()=>{const s=rnd(3,15);return fl(0,`Every side of a square is ${s} cm. Its perimeter is ___ cm.`,4*s,`4 × ${s}`)}),
+G(()=>{const n=pick([3,5,6]),s=rnd(3,9);return fl(0,`A shape has ${n} sides, each ${s} cm. Its perimeter is ___ cm.`,n*s,`${n} × ${s}`)}),
+mc(0,'You need lace for the border of a quilt. What do you measure?',['Perimeter','Area','Weight','Volume'],'All around the edge.'),
+mc(1,'You need tiles for a floor. What do you find?',['Area','Perimeter','Time','Height'],'The floor must be covered.'),
+fl(1,'The space covered by a shape is its ___.','area','Count the patches.'),
+mc(2,'Which shape does not tile?',['Circle','Square','Rectangle','Triangle'],'It leaves gaps.'),
+fl(2,'Shapes tile when there are no gaps and no ___.','overlaps|overlap','They fit exactly.'),
+mc(3,'8 big tiles or 32 small tiles cover one desk. How many small tiles make one big tile?',['4','8','24','40'],'32 ÷ 8'),
+ma(1,'Match the job with what you need.',[['fence around a garden','perimeter'],['carpet on a floor','area'],['walk along the edge of a field','the perimeter of the field'],['paint on a wall','the area of the wall']],'Edge or inside?'),
+ma(0,'Match the rectangle with its perimeter.',[['5 cm by 4 cm','18 cm'],['8 cm by 5 cm','26 cm'],['10 cm by 1 cm','22 cm'],['6 cm by 6 cm','24 cm']],'Add all four sides.'),
+so(1,'Perimeter or area?',['Perimeter','Area'],['photo frame border','rope around a field'],['grass on a ground','colour in a square','patches in a rug'],'Around or inside?'),
+or(3,'Measure an area in order.',['Choose one kind of tile','Cover without gaps','Count the tiles','Write the number and the unit'],'Same tile everywhere.'),
+cr(0,'Quilt crossword',[["LACE","A pretty border for cloth"],["BORDER","The edge all around"],["AREA","The space inside a shape"],["TILE","We cover a floor with it"]],'Around and inside.')],
+{r:[['परिमिती','sum of all sides'],['क्षेत्रफळ','number of unit squares inside']]});
+
+cap('e35','Vocation: a poem','Vocation, कविता','105–107',[
+S('A child who dreams',['Read the full poem on page 105. The poet is <b>Rabindranath Tagore</b>. A child meets three people on an ordinary day and wishes to be like each of them.'],'रवींद्रनाथ टागोरांची कविता. एक मूल दिवसभरात तीन माणसं बघतं आणि त्यांच्यासारखं व्हावं असं त्याला वाटतं.',flow('The child’s day',[['🔔','10 am:|to school'],['🧺','meets the|hawker'],['🧑‍🌾','4 pm: the|gardener'],['🏮','night: the|watchman']])),
+S('What the child sees',['The <b>hawker</b> sells bangles and has no fixed time or road. The <b>gardener</b> digs, and nobody scolds him for dirty clothes. The <b>watchman</b> walks all night with a lantern.'],'फेरीवाल्याला घाई नाही, माळ्याला मातीबद्दल कुणी रागवत नाही, पहारेकरी रात्रभर जागतो.'),
+S('Why these three?',['The child has rules: go to school on time, stay clean, go to bed early. These people seem <b>free</b>. The child wants this freedom.','We often see only the pleasant side of other people’s work.'],'मुलाला नियम आहेत, ती माणसं मोकळी वाटतात. पण त्यांच्या कामातले कष्ट मुलाला दिसत नाहीत.',tab('Rule and wish',[['The child’s rule','The wish'],['reach school on time','no hurry, like the hawker'],['keep clothes clean','dig in the mud, like the gardener'],['go to bed early','stay awake, like the watchman']])),
+S('Picture words',['The poet compares the street lamp to a <b>giant with one red eye</b>. When we say that one thing is <b>like</b> another, it is a <b>simile</b>: “as brave as a lion”, “like a star”.'],'like किंवा as … as वापरून तुलना = simile. दिव्याचा खांब जणू एका डोळ्याचा राक्षस.')],
+'Learn four lines of the poem by heart and say them with actions. Which of the three people would you like to be?',[
+mc(0,'Who wrote the poem Vocation?',['Rabindranath Tagore','Sarojini Naidu','Ruskin Bond','Kabir'],'He also wrote our national anthem.'),
+fl(0,'The child goes to school when the gong sounds ___ in the morning.','ten|10','A gong is a big metal disc.'),
+mc(1,'What does the hawker sell?',['Bangles','Mangoes','Books','Balloons'],'He calls out in the lane.'),
+fl(1,'The ___ walks up and down at night with a lantern.','watchman','He guards the street.'),
+mc(2,'Why does the child like the gardener?',['Nobody scolds him for getting dirty','He is rich','He has a car','He sings well'],'He can dig freely.'),
+fl(2,'All three people seem ___ to the child, because nobody gives them orders. (free / sad)','free','The child wishes for freedom.'),
+mc(3,'To what does the poet compare the street lamp?',['A giant with one red eye','A tall tree','A star','A king'],'It looks a bit scary at night.'),
+fl(3,'“As brave as a lion” is a comparison, called a ___.','simile','It uses like or as.'),
+ma(1,'Match the person with the thing.',[['hawker','bangles'],['gardener','spade'],['watchman','lantern'],['child','school bag']],'Who has what?'),
+ma(3,'Complete the simile.',[['as white as','snow'],['as busy as','a bee'],['as light as','a feather'],['as slow as','a tortoise']],'Common comparisons.'),
+or(0,'Put the child’s day in order.',['The gong sounds ten','The child meets the hawker','School ends at four','The child sees the gardener','The watchman walks at night'],'Morning to night.'),
+so(2,'The child’s day or the watchman’s work?',['Child','Watchman'],['goes to school','goes to bed early'],['walks all night','carries a lantern','chases shadows'],'Who does it?'),
+ju(1,'Unscramble: a person who sells things from street to street.','HAWKER','“Bangles, crystal bangles!”'),
+cr(1,'Vocation crossword',[["GONG","A metal disc that rings"],["LANE","A narrow road"],["SPADE","A tool for digging"],["LANTERN","A light you can carry"]],'What would you like to be?')],
+{bq:'“I wish I were a gardener …”'});
+
+cap('w35','Cotton, silk and other fibres','कापूस, रेशीम, नैसर्गिक आणि कृत्रिम धागे','135–138',[
+S('From cotton to thread',['Pull a little cotton and <b>twist</b> it. It becomes strong. Making thread by twisting fibres is <b>spinning</b>. A charkha does this quickly.','A <b>fibre</b> is a thin strand, like a hair.'],'कापूस ओढून पिळला की मजबूत धागा: कताई (spinning). चरखा हेच काम करतो.',flow('From field to shirt',[['☁️','cotton'],['🌀','spin into|thread'],['🧵','weave into|cloth'],['👕','stitch a|shirt']])),
+S('Khadi',['Gandhiji asked people to spin their own thread and wear <b>khadi</b>, cloth spun and woven by hand. It taught India to be self-reliant (<b>atmanirbhar</b>).'],'गांधीजींनी खादी कातायला सांगितली: स्वावलंबनाचं प्रतीक.'),
+S('Silk from a moth',['The silk moth lays <b>eggs</b>. <b>Caterpillars</b> hatch and eat mulberry leaves. Each spins a <b>cocoon</b> around itself. People get silk thread from the cocoon. If it is left alone, a <b>moth</b> comes out.'],'अंडी → अळी (तुतीची पानं खाते) → कोश → पतंग. कोशापासून रेशमाचा धागा.',()=>svg('Life cycle of a silk moth',180,`${[[200,34,'🥚','eggs'],[318,88,'🐛','caterpillar'],[200,142,'','cocoon'],[82,88,'🦋','moth']].map(([x,y,e,t],i)=>`${e?em(x,y+8,e,34):`<ellipse cx="${x}" cy="${y-6}" rx="22" ry="13" fill="#fff8e0" stroke="${K}" stroke-width="3"/>${seg(`M${x-14} ${y-10}q14 8 28 2`,'#c9b98a',2)}`}${tx(x,y+30,t,{z:15})}`).join('')}${['M236 30Q286 34 300 56','M306 126Q286 150 240 146','M160 146Q112 146 94 126','M94 56Q112 34 164 30'].map(d=>`<path d="${d}" stroke="${RED}" stroke-width="4" fill="none" stroke-dasharray="7 5"/>`).join('')}`,'#fff')),
+S('Natural or made by people?',['<b>Natural fibres</b>: cotton, jute and linen from plants; wool and silk from animals. <b>Synthetic fibres</b>: nylon and polyester, made in factories.','Cotton soaks up sweat. Nylon dries quickly and is strong.'],'नैसर्गिक: कापूस, ताग, लोकर, रेशीम. कृत्रिम: नायलॉन, पॉलिस्टर.',cards('Where fibres come from',[['🌱','cotton, jute|from plants'],['🐑','wool|from sheep'],['🐛','silk|from cocoons'],['🏭','nylon|from factories']]))],
+'Read the labels inside five clothes at home. Which are cotton? Which are polyester?',[
+mc(0,'What makes cotton strong when we turn it into thread?',['Twisting','Washing','Colouring','Cutting'],'Pull and twist.'),
+fl(0,'Making thread by twisting fibres is called ___.','spinning','A charkha helps.'),
+fl(1,'Cloth that is spun and woven by hand is ___.','khadi','Gandhiji asked people to wear it.'),
+mc(1,'The charkha is a …',['spinning wheel','sewing machine','kind of cloth','caterpillar'],'It spins thread.'),
+mc(2,'What do silk caterpillars eat?',['Mulberry leaves','Rice','Neem leaves','Grass'],'Lots of them!'),
+fl(2,'Silk thread comes from the ___ of the silk moth.','cocoon|cocoons','The caterpillar spins it.'),
+mc(3,'Which is a synthetic fibre?',['Nylon','Wool','Jute','Silk'],'It is made in a factory.'),
+fl(3,'Wool comes from ___ and some goats.','sheep','It keeps us warm.'),
+ma(3,'Match the fibre with its source.',[['cotton','plant'],['wool','sheep'],['silk','cocoon'],['polyester','factory']],'Where from?'),
+ma(0,'Match the work with its result.',[['spinning','thread'],['weaving','cloth'],['stitching','shirt'],['dyeing','coloured cloth']],'Step by step.'),
+or(2,'Order the life cycle of the silk moth.',['The moth lays eggs','Caterpillars hatch','They eat mulberry leaves and grow','They spin cocoons','A new moth comes out'],'And it begins again.'),
+so(3,'Natural or synthetic?',['Natural','Synthetic'],['jute','cotton','silk'],['nylon','polyester'],'Nature or factory?'),
+ju(1,'Unscramble: the spinning wheel of Gandhiji.','CHARKHA','It turns and spins thread.'),
+cr(3,'Fibre crossword',[["COTTON","White and soft, from a plant"],["SILK","Shiny, from cocoons"],["WOOL","From sheep"],["JUTE","Sacks are made of it"]],'Touch, feel, find out.')]);
+
+cap('m47','Area by counting squares','चौरस मोजून क्षेत्रफळ','145–147',[
+S('Put it on a grid',['Which rectangle is bigger? It is hard to say by looking. Put both on a <b>square grid</b> and count the squares.','A square with sides of 1 cm has an area of <b>1 square cm</b>.'],'जाळीवर ठेवून चौरस मोज. 1 सेमी बाजूच्या चौरसाचं क्षेत्रफळ = 1 चौरस सेमी.',()=>svg('Two shapes on a grid: 12 and 10 squares',160,`${grid(20,12,12,4,30,()=>'#fff')}${cells(50,42,30,box(4,3),'#9ddb8f')}${cells(230,42,30,box(5,2),'#ffb3a7')}${tx(110,152,'12 squares',{z:16})}${tx(305,152,'10 squares',{z:16})}`,'#fff')),
+S('Shapes with corners cut',['An L shape has no rule yet, but you can still count its squares. Or cut it into two rectangles and add.','6 squares + 4 squares = <b>10 square cm</b>.'],'L आकार: दोन आयतांत फोड आणि मिळव.',()=>svg('L shape made of 6 and 4 squares',150,`${cells(130,14,30,box(2,3),'#8fb6ff')}${cells(130,104,30,box(4,1),'#ffd978')}${tx(238,58,'6 squares',{z:16})}${tx(300,126,'4 squares',{z:16})}`,'#fff')),
+S('A leaf and your palm',['Trace your palm or a leaf on the grid. Count the <b>full</b> squares. Then count squares that are <b>half or more</b> covered as 1, and leave out those that are less than half.','The answer is about right: it is an <b>estimate</b>.'],'पानाचं क्षेत्रफळ: पूर्ण चौरस मोज, अर्धे किंवा जास्त भरलेले 1 धर, कमी असलेले सोड.'),
+S('Half squares',['A line from corner to corner cuts a square into two equal <b>triangles</b>. Two such halves make 1 square. A shape with 6 full squares and 4 halves has an area of 6 + 2 = <b>8</b>.'],'कर्णाने अर्धा झालेला चौरस = ½. दोन अर्धे = 1.')],
+'Trace your palm and an elder’s palm on squared paper. Whose area is more, and by how many squares?',[
+G(()=>{const a=rnd(3,9),b=rnd(2,6);return fl(0,`A rectangle on a grid has ${b} rows with ${a} squares in each. Its area is ___ squares.`,a*b,`${b} × ${a}`)}),
+G(()=>{const f=rnd(5,14),h=rnd(1,5)*2;return fl(3,`A shape has ${f} full squares and ${h} half squares. Its area is ___ squares.`,f+h/2,`${h} halves make ${h/2}.`)}),
+G(()=>{const a=rnd(4,12),b=rnd(2,9);return fl(1,`An L shape is cut into rectangles of ${a} and ${b} squares. Its area is ___ squares.`,a+b,'Add the two parts.')}),
+mc(0,'What is the area of a square with sides of 1 cm?',['1 square cm','1 cm','4 cm','4 square cm'],'One unit square.'),
+mc(0,'Why is a square grid useful?',['All its squares are equal','It is colourful','It has circles','It is round'],'The same unit everywhere.'),
+mc(1,'How can you find the area of an L shape?',['Cut it into two rectangles and add','Only measure its border','Multiply all its sides','It has no area'],'Or count the squares.'),
+mc(2,'A square is less than half covered by the leaf. You count it as …',['0','1','2','10'],'Half or more counts as 1.'),
+fl(2,'The area of a palm on a grid is not exact. It is an ___.','estimate|estimation','About right is fine here.'),
+fl(3,'Two half squares make ___ full square.','1|one','½ + ½'),
+ma(0,'Match the rows with the area.',[['2 rows of 6','12 squares'],['3 rows of 5','15 squares'],['4 rows of 4','16 squares'],['2 rows of 7','14 squares']],'Rows × squares in a row'),
+ma(3,'Match the half squares with full ones.',[['2 halves','1'],['6 halves','3'],['10 halves','5'],['8 halves','4']],'Divide by 2.'),
+or(2,'Find the area of a leaf in order.',['Trace the leaf on a grid','Count the full squares','Count those half or more covered','Add both'],'Leave out the small bits.'),
+so(2,'Count it or leave it out?',['Count as 1','Leave out'],['full square','three quarters covered','half covered'],['only a corner covered','a quarter covered'],'Half or more?'),
+cr(2,'Grid crossword',[["LEAF","Trace it on squared paper"],["PALM","The inside of your hand"],["COUNT","1, 2, 3 …"],["TRACE","Draw around a thing"]],'Count with care.')],
+{r:[['एकक चौरस','1 cm × 1 cm = 1 square cm'],['अर्धे चौरस','2 halves = 1 square']]});
+
+cap('a12','Dances of India','भारतातली नृत्यं','153–157',[
+S('Every region dances',['India has <b>folk</b> dances for harvests, weddings and festivals, and <b>classical</b> dances with strict rules and years of training.','<b>Lavani</b>, <b>Lezim</b> and the Koli dance belong to Maharashtra.'],'लोकनृत्य सण-उत्सवात; शास्त्रीय नृत्याला नियम आणि अनेक वर्षांचा सराव. लावणी, लेझीम, कोळी नृत्य महाराष्ट्राची.',tab('Folk dances',[['Dance','State'],['Lavani','Maharashtra'],['Garba','Gujarat'],['Bhangra','Punjab'],['Bihu','Assam'],['Ghoomar','Rajasthan']])),
+S('Classical dances',['<b>Bharatanatyam</b> (Tamil Nadu), <b>Kathakali</b> and Mohiniyattam (Kerala), <b>Odissi</b> (Odisha), <b>Kuchipudi</b> (Andhra Pradesh), <b>Manipuri</b> (Manipur), <b>Kathak</b> (North India), Sattriya (Assam).'],'भरतनाट्यम तमिळनाडू, कथकली केरळ, ओडिसी ओडिशा, कुचिपुडी आंध्र, मणिपुरी मणिपूर, कथक उत्तर भारत.'),
+S('A spinning wheel of dances',['Make a wheel with names of dances and an arrow. Spin it. When it stops, say the state and show one step of that dance.'],'नृत्यांची चकती फिरव. बाण थांबेल त्या नृत्याचं राज्य सांग आणि एक स्टेप कर.',()=>svg('Wheel with names of dances',200,`${['Garba','Bihu','Lavani','Bhangra','Kathak','Odissi'].map((n,i)=>{const a=(i*60-90)*Math.PI/180,b=((i+1)*60-90)*Math.PI/180,m=(a+b)/2,R=92;return`<path d="M200 100L${200+R*Math.cos(a)} ${100+R*Math.sin(a)}A${R} ${R} 0 0 1 ${200+R*Math.cos(b)} ${100+R*Math.sin(b)}z" fill="${PAL[i%PAL.length]}" stroke="${K}" stroke-width="3"/>${tx(200+60*Math.cos(m),106+62*Math.sin(m),n,{z:14})}`}).join('')}<path d="M200 100L214 68" stroke="${RED}" stroke-width="6"/><path d="M205 70l14 -14l4 20z" fill="${RED}"/><circle cx="200" cy="100" r="9" fill="${K}"/>`,'#fff')),
+S('A dance for the country',['For Independence Day a class can dance to a <b>patriotic song</b>. Each group takes one stanza and finds hand movements for its words: flag, river, mountain, salute. In the end all dance together.'],'देशभक्तीपर गाणं: प्रत्येक गट एक कडवं घेतो, शब्दांनुसार हावभाव शोधतो, शेवटी सगळे एकत्र.')],
+'Watch one folk dance and one classical dance online with an adult. Write two differences.',[
+mc(0,'Which dance belongs to Maharashtra?',['Lavani','Garba','Bihu','Bhangra'],'It is danced to the dholki.'),
+fl(0,'Bhangra is a dance of the state of ___.','Punjab','Full of energy, at harvest time.'),
+fl(0,'Garba is danced in Navratri, mostly in the state of ___.','Gujarat','People dance in a circle.'),
+mc(1,'Which is a classical dance?',['Bharatanatyam','Lezim','Garba','Bhangra'],'It is from Tamil Nadu.'),
+fl(1,'Kathakali, with its big painted faces, is from ___.','Kerala','The dancers tell stories without words.'),
+mc(2,'What do you do when the wheel stops?',['Name the state and show a step','Go home','Colour the wheel','Sing the anthem'],'Learn and move.'),
+mc(3,'A patriotic dance shows love for …',['the country','a toy','food','a film star'],'For national festivals.'),
+fl(3,'Each group takes one ___ of the song. (a group of lines)','stanza|verse','Then all dance together.'),
+ma(0,'Match the folk dance with its state.',[['Bihu','Assam'],['Ghoomar','Rajasthan'],['Lavani','Maharashtra'],['Bhangra','Punjab']],'Four corners of India.'),
+ma(1,'Match the classical dance with its state.',[['Odissi','Odisha'],['Manipuri','Manipur'],['Kathakali','Kerala'],['Kuchipudi','Andhra Pradesh']],'Some names give a clue!'),
+so(1,'Folk or classical?',['Folk','Classical'],['Garba','Lezim','Bihu'],['Kathak','Odissi','Bharatanatyam'],'Festival or years of training?'),
+or(3,'Prepare a group dance.',['Choose a song','Give each group a stanza','Find movements for the words','Practise with the beat','Dance together'],'Teamwork.'),
+ju(0,'Unscramble: Maharashtra’s dance with small jingling instruments.','LEZIM','Often seen in processions.'),
+cr(0,'Dance crossword',[["GARBA","Navratri dance of Gujarat"],["BIHU","Dance and festival of Assam"],["LAVANI","Dance of Maharashtra"],["KATHAK","Classical dance with fast spins"]],'One country, many dances.')]);
+
+cap('w36','Needle, thread and simple stitches','सुई-धागा आणि साधे टाके','138–140',[
+S('The tailorbird',['A tiny green bird sews! The <b>tailorbird</b> pokes holes at the edges of a big leaf with its beak and pulls plant fibre or spider silk through them. Inside the leaf pocket it makes a soft nest.'],'शिंपी पक्षी चोचीने पानाच्या कडा शिवून घरटं बनवतो.',()=>svg('Leaf nest stitched by a tailorbird',170,`<path d="M130 16Q120 90 176 158Q236 96 226 16Q176 34 130 16z" fill="${GRN}" stroke="${DGR}" stroke-width="4"/><path d="M178 26V150" stroke="${DGR}" stroke-width="3"/>${[44,62,80,98,116].map(y=>seg(`M168 ${y}L188 ${y+8}`,W,4)).join('')}${em(272,96,'🐦',44)}${seg('M244 80Q214 70 190 70',W,3)}${tx(320,140,'tailorbird',{z:15})}${tx(66,80,'leaf nest',{z:15})}`)),
+S('The running stitch',['Tie a <b>knot</b> at the end of the thread. Come <b>up</b> at A, go <b>down</b> at B, up at C, down at D. Up, down, up, down, in a straight line.','Keep the stitches small and equal.'],'धाग्याला गाठ मार. A मधून वर, B मधून खाली, C वर, D खाली. टाके लहान आणि सारखे.',()=>svg('Running stitch: up at A, down at B, up at C, down at D',130,`<rect x="16" y="24" width="368" height="78" fill="#ffe9b5" stroke="${K}" stroke-width="3"/>${[0,1].map(i=>seg(`M${70+i*140} 62H${140+i*140}`,RED,7)).join('')}${seg('M140 62H210',RED,3,'stroke-dasharray="4 7"')}${[['A',70],['B',140],['C',210],['D',280]].map(([l,x],i)=>`<circle cx="${x}" cy="62" r="5" fill="${K}"/>${tx(x,48,l,{z:16})}${tx(x,88,i%2?'down':'up',{z:14})}`).join('')}${em(340,74,'🪡',34)}`,'#fff')),
+S('Join two pieces',['Put one cloth on the other so that the edges <b>overlap</b> a little. Do a running stitch along the edge. Add more pieces to make a mat or a bag.'],'दोन कापडांच्या कडा थोड्या एकमेकांवर ठेवून धावदोरा घाल.'),
+S('Be careful',['Do this only with an <b>adult</b>. Never put a needle in your mouth. Keep it in a pincushion, not on the floor. Point it away from your face and count your needles at the end.'],'मोठ्यांसोबतच कर. सुई तोंडात धरू नको, जमिनीवर सोडू नको.')],
+'With an adult, sew a button or do ten running stitches on an old cloth.',[
+mc(0,'What does the tailorbird sew?',['The edges of a leaf','A shirt','A spider','Paper'],'It makes a pocket for its nest.'),
+fl(0,'The tailorbird uses its ___ like a needle.','beak|bill','It pokes holes with it.'),
+mc(1,'Why do we tie a knot at the end of the thread?',['So that it does not slip out','To make it longer','To colour it','To cut it'],'The knot stops at the cloth.'),
+fl(1,'Up, down, up, down in a straight line is a ___ stitch.','running','The simplest one.'),
+mc(2,'To join two pieces, their edges should …',['overlap a little','be far apart','be wet','be burnt'],'Then the stitch holds both.'),
+fl(2,'Many small pieces stitched together can make a ___. (we sit on it)','mat','Or a bag, or a quilt.'),
+mc(3,'Where should you keep a needle?',['In a pincushion or box','In your mouth','On the floor','On the bed'],'Safe for everybody.'),
+fl(3,'Always sew with an ___ near you.','adult|elder','Needles are sharp.'),
+ma(1,'Match the tool with its work.',[['needle','pulls the thread through'],['scissors','cut the cloth'],['measuring tape','measures the length'],['pincushion','keeps needles safe']],'A tailor’s tools.'),
+ma(0,'Match the nest with the bird.',[['stitched leaf','tailorbird'],['woven and hanging','baya weaver'],['twigs on a tree','crow'],['hole in a trunk','woodpecker']],'Different builders.'),
+or(1,'Do the running stitch in order.',['Thread the needle','Tie a knot','Bring the needle up at A','Push it down at B','Go on: up and down'],'Small, equal stitches.'),
+so(3,'Safe or not safe?',['Safe','Not safe'],['needle in a pincushion','an adult sits near'],['needle in the mouth','needle on the floor','running with scissors'],'Sharp things need care.'),
+ju(1,'Unscramble: it closes a shirt.','BUTTON','Can you sew one?'),
+cr(1,'Sewing crossword',[["NEEDLE","Thin, sharp, with an eye"],["THREAD","It goes through the eye"],["KNOT","Tie it at the end"],["STITCH","One up and down of the needle"]],'A stitch in time saves nine.')]);
+
+cap('e36','New words and answers from Vocation','नवीन शब्द, प्रश्नोत्तरं, शब्दार्थ','108–109',[
+S('Meanings',['<b>gong</b>: a metal disc that rings loudly when it is struck. <b>spade</b>: a tool for digging. <b>lane</b>: a narrow path. <b>lantern</b>: a light in a case that you can carry. <b>vocation</b>: a person’s work.'],'gong = घंटा (तबकडी), spade = कुदळ, lane = गल्ली, lantern = कंदील, vocation = व्यवसाय.',cards('Words from the poem',[['🏮','lantern'],['🛎️','gong'],['🏘️','lane'],['👹','giant']])),
+S('Answer in full',['“Who is the speaker in the poem?” → “The speaker is a school child.” Use the words of the <b>question</b> to begin your answer.'],'प्रश्नातलेच शब्द घेऊन उत्तर सुरू कर: The speaker is …'),
+S('Make a schedule',['A <b>schedule</b> tells what you do and when. The child’s day: 10 a.m. school, 4 p.m. back home, evening bed.','For a routine we use the simple present: “I <b>get up</b> at six. She <b>goes</b> to school at ten.”'],'रोजची गोष्ट सांगताना simple present: I go, she goes.',tab('The child’s day',[['Time','What happens'],['10 a.m.','walks to school'],['4 p.m.','comes home'],['evening','goes to bed'],['night','the watchman walks']])),
+S('I wish I were',['When we wish for something that is not real, we say “I wish I <b>were</b>”: I wish I were a bird. I wish I were tall.'],'खरं नसलेली इच्छा: I wish I were …, was नाही.')],
+'Write your schedule for today with five times. Then write three sentences with “I wish I were …”.',[
+mc(0,'A narrow road between houses is a …',['lane','gong','spade','lantern'],'The hawker walks in it.'),
+fl(0,'We dig the ground with a ___.','spade','The gardener has one.'),
+fl(0,'A metal disc that rings when you hit it is a ___.','gong','It rings at ten in the poem.'),
+mc(1,'Which is a full answer to “Who is the speaker?”',['The speaker is a school child.','Child.','Yes.','In the lane.'],'Begin with the words of the question.'),
+mc(2,'Which sentence is about a routine?',['She goes to school at ten.','She went to a fair.','She will go tomorrow.','She is going now.'],'Every day.'),
+fl(2,'He ___ to school every day. (go)','goes','He, she, it: add -es to go.'),
+fl(3,'I wish I ___ a bird.','were','For wishes that are not real.'),
+mc(3,'Choose the correct wish.',['I wish I were a watchman.','I wish I am a watchman.','I wish I is a watchman.','I wishes I were a watchman.'],'wish + were'),
+ma(0,'Match the word with its meaning.',[['lantern','a light you can carry'],['giant','very big imaginary man'],['vocation','a person’s work'],['hawker','sells things in the street']],'Words from the poem.'),
+ma(2,'Match the time with the action.',[['6 a.m.','get up'],['10 a.m.','school begins'],['1 p.m.','lunch'],['9 p.m.','go to bed']],'A school day.'),
+or(2,'Order a school day.',['get up','eat breakfast','walk to school','come home','go to bed'],'Morning to night.'),
+so(2,'Which goes with he or she?',['I / they','he / she'],['walk','play','eat'],['walks','goes','plays'],'He and she take -s.'),
+ju(1,'Unscramble: the person who speaks in a poem.','SPEAKER','Here it is a child.'),
+cr(0,'Meaning crossword',[["LANE","A narrow road"],["GONG","It rings loudly"],["SPADE","Digging tool"],["GIANT","Huge man in stories"]],'Know your words.')]);
+
+cap('m48','Same area, different perimeter','समान क्षेत्रफळ, वेगळी परिमिती','148–150',[
+S('12 squares, many shapes',['Make rectangles with 12 unit squares. All have the area 12, but the perimeters differ: 12 × 1 → 26, 6 × 2 → 16, 4 × 3 → <b>14</b>.','The more it looks like a square, the <b>smaller</b> the perimeter.'],'क्षेत्रफळ 12 च, पण परिमिती 26, 16, 14. चौरसासारखा आकार = सर्वात कमी परिमिती.',()=>svg('Rectangles 12 by 1, 6 by 2 and 4 by 3',170,`${cells(20,14,24,box(12,1),'#ffb3a7')}${tx(350,32,'26',{z:20,c:'#c9301f'})}${cells(20,58,24,box(6,2),'#8fb6ff')}${tx(196,90,'16',{z:20,c:'#1f4fa8'})}${cells(236,58,24,box(4,3),'#9ddb8f')}${tx(360,100,'14',{z:20,c:'#1f7a35'})}${tx(200,158,'area 12 each, perimeter in units',{z:15})}`,'#fff')),
+S('Same perimeter, different area',['Rectangles with perimeter 16: 7 × 1 → area 7, 6 × 2 → 12, 5 × 3 → 15, 4 × 4 → <b>16</b>. The square covers the most.'],'परिमिती 16 सारखीच, पण क्षेत्रफळ 7, 12, 15, 16. चौरस सर्वात जास्त जागा घेतो.',barsF('Area when the perimeter is 16 units','sq',[['7 × 1',7],['6 × 2',12],['5 × 3',15],['4 × 4',16]],'The square wins.')),
+S('Is Trisha right?',['Trisha says: “If the area increases, the perimeter also increases.” Not <b>always</b>! 10 × 1 has area 10 and perimeter 22. 4 × 4 has area 16 but perimeter only 16.'],'“क्षेत्रफळ वाढलं की परिमिती वाढते” हे नेहमी खरं नाही.'),
+S('Rearranging',['Cut a shape and join the pieces in another way: the area stays the <b>same</b>. Nothing was added and nothing was taken away. The border can change.'],'आकार कापून वेगळा जोडला तरी क्षेत्रफळ तेवढंच, परिमिती बदलू शकते.')],
+'Take 16 square tiles or paper squares. Make the shape with the smallest border and the shape with the longest border.',[
+G(()=>{const [a,b]=pick([[8,3],[6,4],[12,2],[10,2],[5,4],[9,2]]);return fl(0,`A ${a} by ${b} rectangle has the area ___ square units.`,a*b,`${a} × ${b}`)}),
+G(()=>{const [a,b]=pick([[8,3],[6,4],[12,2],[10,2],[5,4],[9,2]]);return fl(0,`A ${a} by ${b} rectangle has the perimeter ___ units.`,2*(a+b),`2 × ${a} + 2 × ${b}`)}),
+G(()=>{const p=pick([16,20,24]),h=p/2,a=rnd(h/2+1,h-1);return fl(1,`The perimeter of a rectangle is ${p} units and it is ${a} units long. It is ___ units wide.`,h-a,`Length + width = ${h}`)}),
+mc(0,'Which rectangle with area 12 has the smallest perimeter?',['4 × 3','6 × 2','12 × 1','They are all equal'],'14 units: closest to a square.'),
+mc(1,'Which shape with perimeter 16 covers the most?',['4 × 4','7 × 1','6 × 2','5 × 3'],'The square.'),
+mc(2,'“More area always means more perimeter.” This is …',['not always true','always true','true for all rectangles','true only for circles'],'10 × 1 and 4 × 4 show it.'),
+fl(2,'A 4 × 4 square: area 16 square units, perimeter ___ units.','16','4 × 4'),
+mc(3,'You cut a paper and join the pieces in a new way. What stays the same?',['The area','The perimeter','The shape','The corners'],'No paper was lost.'),
+fl(3,'After rearranging, the area does not change, but the ___ can change.','perimeter|border','The border is new.'),
+ma(0,'Area 24: match with the perimeter.',[['24 × 1','50'],['12 × 2','28'],['8 × 3','22'],['6 × 4','20']],'2 × length + 2 × width'),
+ma(1,'Perimeter 20: match with the area.',[['9 × 1','9'],['8 × 2','16'],['7 × 3','21'],['5 × 5','25']],'Length × width'),
+or(0,'Order by perimeter, smallest first (area 36).',['6 × 6','9 × 4','12 × 3','18 × 2','36 × 1'],'24, 26, 30, 40, 74'),
+so(0,'Area 12 or not?',['Area 12','Another area'],['6 × 2','4 × 3','12 × 1'],['5 × 2','7 × 2'],'Multiply.'),
+cr(2,'Area crossword',[["SAME","Not different"],["SQUARE","All its sides are equal"],["ALWAYS","Every time"],["BORDER","The perimeter is its length"]],'Area and perimeter are different.')],
+{r:[['आयत','area = length × breadth'],['परिमिती','2 × length + 2 × breadth'],['लक्षात ठेवा','same area ≠ same perimeter']]});
+
+cap('p12','Standing asanas','उभ्याची आसनं','142–149',[
+S('Before you begin',['Practise with an <b>empty stomach</b>, on a mat, slowly. Every asana has three parts: starting position, the asana, and <b>relaxation</b> (Vishranti).','If you have asthma, epilepsy or pain, tell your teacher first.'],'रिकाम्या पोटी, मॅटवर, हळू. तीन टप्पे: सुरुवात, आसन, विश्रांती. त्रास असेल तर आधी सांग.'),
+S('Bend back, sit low',['<b>Hasta Uttanasana</b>: breathe in, stretch both arms up near the ears, and bend back gently. It makes the back flexible.','<b>Utkatasana</b>: breathe out and squat, lift the heels, hands on the knees. It makes the thighs strong and improves balance.'],'हस्त उत्तानासन: हात वर, हलकं मागे वाक. उत्कटासन: उकिडवं बसून टाचा वर, तोल सांभाळ.'),
+S('The warrior',['<b>Virabhadrasana</b> is named after a brave warrior. Spread the legs, turn the right foot out, bend the right knee, join the palms above the head and look up at them. Then do the <b>other side</b>.'],'वीरभद्रासन: पाय पसर, उजवा गुडघा वाकव, हात वर जोड. मग दुसरी बाजू.',()=>svg('Virabhadrasana: bent front knee, straight back leg, palms joined above',180,`<rect y="160" width="400" height="20" fill="#cdeab8"/><circle cx="190" cy="54" r="15" fill="${SKIN}"/><path d="M190 70V112" stroke="${BLU}" stroke-width="18" stroke-linecap="round"/><path d="M190 76L178 46L190 14M190 76L202 46L190 14" fill="none" stroke="${SKIN}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 112H246V158H264" fill="none" stroke="${K}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 112L108 158H94" fill="none" stroke="${K}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>${tx(320,112,'bent knee',{z:15})}${tx(78,112,'straight leg',{z:15})}`)),
+S('Three angles',['<b>Trikonasana</b> (variation): legs apart, arms out. Twist, put the left palm near the right foot, and raise the right arm straight up. Look at the raised hand.','Trikona means <b>three angles</b>. It strengthens the legs, stomach and back.'],'त्रिकोणासन: डावा हात उजव्या पायाजवळ, उजवा हात सरळ वर, नजर वरच्या हाताकडे.',tab('Standing asanas',[['Asana','Meaning'],['Hasta Uttanasana','arms stretched up'],['Utkatasana','powerful pose'],['Virabhadrasana','warrior pose'],['Trikonasana','three-angle pose']]))],
+'Do each asana once with an adult watching, holding it for three slow breaths. Rest after each.',[
+mc(0,'When is the best time for asanas?',['With an empty stomach','Just after a big lunch','While eating','In heavy rain'],'Morning is good.'),
+fl(0,'The last part of every asana is ___, or Vishranti.','relaxation|rest','Let the body rest.'),
+mc(1,'In Hasta Uttanasana you bend …',['gently back','to the floor','to the left','your knees only'],'Arms near the ears.'),
+fl(1,'In Utkatasana you squat and lift your ___.','heels','Balance on your toes.'),
+mc(2,'Virabhadra was a brave …',['warrior','cook','bird','tree'],'Stand strong like him.'),
+fl(2,'In Virabhadrasana one knee is bent and the other leg is ___.','straight','Strong at the back.'),
+mc(3,'Trikona means …',['three angles','tall tree','big circle','two hands'],'Tri = three, kona = angle.'),
+fl(3,'In Trikonasana you look at the ___ hand.','raised|upper|right','Turn your eyes up.'),
+ma(3,'Match the asana with its meaning.',[['Hasta Uttanasana','stretched arms'],['Utkatasana','powerful'],['Virabhadrasana','warrior'],['Trikonasana','three angles']],'Sanskrit names tell a lot.'),
+ma(1,'Match the word with the body part.',[['hasta','hand'],['pada','foot'],['janu','knee'],['shira','head']],'Useful in all yoga names.'),
+or(2,'Do Virabhadrasana in order.',['Stand straight','Spread the legs','Turn the right foot and bend the knee','Join the palms above the head','Come back and relax'],'Then the other side.'),
+so(0,'Do or do not?',['Do','Do not'],['use a mat','breathe slowly','rest after each asana'],['force your body','practise with a full stomach'],'Gentle and safe.'),
+ju(1,'Unscramble: staying steady without falling.','BALANCE','Utkatasana improves it.'),
+cr(2,'Yoga crossword',[["YOGA","Asanas and breathing"],["KNEE","Bend it in the warrior pose"],["HEEL","The back part of the foot"],["BACK","Keep it healthy and flexible"]],'Strong and steady.')]);

@@ -1,0 +1,258 @@
+// Week 15
+addWeek(15);
+const vbars=(alt,max,step,data,ylab,h=210)=>svg(alt,h,(()=>{const b=h-44,top=26,u=(b-top)/max,w=Math.min(48,300/data.length-10),g=300/data.length;let o='';for(let v=0;v<=max;v+=step)o+=seg(`M64 ${b-v*u}H384`,v?'#cfd3e0':K,v?1.5:3)+tx(46,b-v*u+5,v,{z:13});data.forEach(([l,v],i)=>{const x=74+i*g+(g-w)/2;o+=`<rect x="${x}" y="${b-v*u}" width="${w}" height="${v*u}" fill="${[RED,BLU,SUN,GRN,'#b04fc4',SEA][i%6]}" stroke="${K}" stroke-width="2.5"/>`+tx(x+w/2,b+18,l,{z:13})});return o+seg(`M64 ${top-8}V${b}`,K,3)+tx(110,14,ylab,{z:13})})(),'#fff');
+cap('m57','Bus routes and the metro map','बस मार्ग आणि मेट्रो नकाशा','174–176',[
+S('Follow the street map',['A street map shows roads, houses and stops. To tell a way, say the <b>direction</b> and the <b>turn</b>: “Go north to the hospital, turn right, pass the park.”'],'रस्ता सांगताना दिशा आणि वळण सांग: उत्तरेला जा, उजवीकडे वळ.',()=>svg('Street map with home, school, park, hospital and two bus stops',220,`<rect width="400" height="220" fill="#d9efc8"/>${[70,160].map(y=>`<rect y="${y-13}" width="350" height="26" fill="#c4c8d4"/>`).join('')}${[90,240].map(x=>`<rect x="${x-13}" width="26" height="220" fill="#c4c8d4"/>`).join('')}${em(44,38,'🏥',32)}${em(164,40,'🌳',32)}${em(300,40,'🏫',34)}${em(44,124,'🛒',30)}${em(164,124,'🏀',30)}${em(300,126,'🏠',32)}${em(164,204,'🅿️',28)}<circle cx="90" cy="160" r="12" fill="${RED}" stroke="${K}" stroke-width="2"/>${tx(90,165,'S1',{z:12,c:W})}<circle cx="240" cy="70" r="12" fill="${RED}" stroke="${K}" stroke-width="2"/>${tx(240,75,'S2',{z:12,c:W})}<path d="M376 60V24" stroke="${RED}" stroke-width="4"/><path d="M368 28l8 -16l8 16z" fill="${RED}"/>${tx(376,80,'N',{z:17})}`)),
+S('Use the key',['A map uses small pictures and colours. The <b>key</b> tells what each one means: H for hospital, a blue line for a river, a dotted line for the bus route.'],'नकाशातल्या खुणांचा अर्थ key (सूची) मध्ये असतो.'),
+S('The metro map',['Each metro line has a <b>colour</b>. Where two lines cross you can <b>change</b> trains. In Delhi: from Qutb Minar take the Yellow Line, then change to the Blue Line for the Supreme Court.'],'प्रत्येक मार्गाला रंग. जिथे दोन मार्ग मिळतात तिथे गाडी बदलता येते.',()=>svg('Simple metro map with yellow and blue lines crossing',170,`<path d="M40 30L200 85L200 160" fill="none" stroke="${SUN}" stroke-width="9"/><path d="M30 130L200 85L370 60" fill="none" stroke="${BLU}" stroke-width="9"/>${[[40,30,'A'],[120,57.5,'B'],[200,85,'C'],[200,125,'D'],[200,158,'E'],[60,122,'P'],[290,72,'Q'],[370,60,'R']].map(([x,y,l])=>`<circle cx="${x}" cy="${y}" r="${l=='C'?12:8}" fill="#fff" stroke="${K}" stroke-width="3"/>${tx(x+(l=='D'||l=='E'?20:0),y+(l=='D'||l=='E'?5:l=='C'?-18:-14),l,{z:15})}`).join('')}${tx(302,130,'change at C',{z:15})}`,'#fff')),
+S('The best route',['Count the <b>stations</b> on each route and the number of <b>changes</b>. The route with fewer stations is usually quicker. Sometimes a longer route without a change is easier.'],'कमी स्टेशनं आणि कमी बदल असलेला मार्ग बहुधा सोपा.')],
+'Draw the way from your home to school with four landmarks and a key.',[
+mc(0,'In the street map, what is north of the shop 🛒?',['The hospital','The parking','The home','The basketball court'],'North is at the top.'),
+fl(0,'On this map the school is in the north-___ part.','east','Up and to the right.'),
+mc(0,'You go from stop S1 straight up the road. In which direction do you go?',['North','South','East','West'],'Up is north.'),
+mc(1,'What does the key of a map tell?',['The meaning of signs and colours','The price of the map','The name of the king','The time'],'Read it first.'),
+fl(1,'A picture on a map that stands for a real thing is a ___.','symbol|sign','The key explains it.'),
+mc(2,'In the metro picture, where can you change from the yellow to the blue line?',['C','A','E','R'],'Where the lines cross.'),
+fl(2,'Go from A to R. You change at station ___.','C','Yellow, then blue.'),
+fl(3,'From A to C you pass 1 station in between. From C to R you pass ___ station(s) in between.','1|one','Only Q.'),
+mc(3,'Which route is usually quicker?',['One with fewer stations and changes','One with more changes','The longest','The most colourful'],'Less waiting.'),
+ma(1,'Match the symbol with the place.',[['🏥','hospital'],['🏫','school'],['🌳','park'],['🛒','shop']],'Read the key.'),
+ma(0,'Match the turn. You are walking north.',[['turn right','east'],['turn left','west'],['turn back','south'],['go straight','north']],'Turn your body and try.'),
+or(3,'Order a trip by metro from A to R.',['Get on at A','Pass B','Get off at C','Take the blue line','Get off at R'],'One change.'),
+ju(2,'Unscramble: the place where a train stops.','STATION','Get on and off there.'),
+cr(2,'Travel crossword',[["METRO","A city train, often under the ground"],["ROUTE","The way that you take"],["BUS","It stops at S1 and S2"],["ROAD","Cars go on it"]],'Have a good trip!')],
+{r:[['उत्तरेकडे चालताना','right = E, left = W, back = S'],['मार्ग निवड','fewer stations + fewer changes']]});
+
+cap('e43','Listen for the order; a festival paragraph','ऐकणे, सणावर परिच्छेद','127–128',[
+S('Listen for the steps',['The passage is about making <b>besan laddus</b>. Listen for words like <b>first, then, when, finally</b>. They tell you the order.'],'ऐकताना first, then, when, finally या शब्दांकडे लक्ष दे.',flow('Making besan laddus',[['🍳','Roast the|flour'],['🥣','Add ghee|and sugar'],['🟡','Make round|balls'],['🥜','Put nuts|on top']])),
+S('Kitchen verbs',['<b>roast</b> (heat dry), <b>stir</b> (move round with a spoon), <b>cool</b>, <b>shape</b>, <b>sprinkle</b> (drop small bits), <b>chop</b> (cut into pieces).'],'roast = भाजणे, stir = ढवळणे, sprinkle = भुरभुरणे, chop = चिरणे.'),
+S('Paragraph on a festival',['Think of four things: <b>when</b> and why, what we <b>did</b>, what we <b>ate</b>, how we <b>felt</b>. It happened in the past: we <b>cleaned</b>, <b>cooked</b>, <b>met</b>, <b>danced</b>.'],'सणाचा परिच्छेद: केव्हा, काय केलं, काय खाल्लं, कसं वाटलं. भूतकाळ वापर.',tab('Plan of the paragraph',[['Part','Example'],['when','Last week we celebrated Diwali.'],['did','We made a big lantern.'],['ate','Aai cooked puran poli.'],['felt','I was very happy.']])),
+S('Write about a picture',['Say <b>where</b> it is, <b>what</b> you see in front and behind, <b>what</b> it is made of, and what you <b>like</b>. The Rock Garden in Chandigarh was made by Nek Chand from waste: broken bangles, tiles and pots!'],'चित्रवर्णन: कुठे, समोर-मागे काय, कशाचं बनलंय, काय आवडलं. चंदीगडचं रॉक गार्डन टाकाऊ वस्तूंपासून बनलंय!')],
+'Write 8 sentences about a festival that you celebrated this year. Read it aloud to your family.',[
+mc(0,'What is done first to make besan laddus?',['The flour is roasted','Nuts are put on top','Balls are made','They are eaten'],'Till it is golden brown.'),
+fl(0,'The word for the last step is “___”.','finally|lastly','First, then, finally.'),
+mc(1,'To “sprinkle” means to …',['drop small bits all over','cut with a knife','heat strongly','wash'],'Like nuts on a laddu.'),
+fl(1,'Move the mixture round and round with a spoon: ___ it.','stir','Do not let it burn.'),
+mc(2,'Which sentence fits a paragraph about last Diwali?',['We made a lantern.','We will make a lantern.','We make a lantern.','Make a lantern!'],'It is over, so past tense.'),
+fl(2,'We ___ our cousins at the fair. (meet, past)','met','meet, met'),
+mc(3,'What is the Rock Garden of Chandigarh made of?',['Waste things such as broken tiles and bangles','Gold','Ice','New glass only'],'Best out of waste.'),
+fl(3,'When you describe a picture, first say ___ it is. (the place)','where','Place first.'),
+ma(1,'Match the verb with the food.',[['roast','peanuts'],['chop','vegetables'],['boil','water'],['knead','dough']],'Kitchen English.'),
+ma(2,'Match the festival with something special.',[['Diwali','lanterns'],['Ganeshotsav','modak'],['Holi','colours'],['Makar Sankranti','kites and tilgul']],'Joy all year.'),
+or(0,'Make the laddus in order.',['Roast the flour','Add ghee and sugar','Let it cool a little','Shape round balls','Decorate with nuts'],'Yummy!'),
+or(2,'Order the festival paragraph.',['Last week we celebrated Diwali.','First we cleaned the house.','Then we made a lantern.','We ate chakli and laddu.','It was a happy day.'],'Beginning to end.'),
+so(1,'Before cooking or after?',['Before','After'],['wash the vegetables','cut the onion'],['put coriander on top','serve on plates'],'When do we do it?'),
+cr(1,'Kitchen crossword',[["LADDU","A round sweet"],["SUGAR","It makes food sweet"],["NUTS","Cashews and almonds"],["SPOON","You stir with it"]],'Cook with an adult!')]);
+
+cap('w43','Sugar, marigold and cows','साखर, झेंडू आणि गायींची गोष्ट','168–171',[
+S('India gave sugar',['Long ago people in most lands had only <b>honey</b> to make food sweet. In India people learnt to make <b>jaggery</b> from sugarcane juice, and then sugar. Traders and travellers took this knowledge to the world.'],'उसाच्या रसापासून गूळ आणि साखर बनवण्याची कला भारतातून जगभर गेली.',flow('From cane to sugar',[['🎋','sugarcane'],['🥤','juice'],['🔥','boil:|jaggery'],['🍬','clean and|dry: sugar']])),
+S('A flower from Mexico',['We use the <b>marigold</b> at every puja, wedding and Dasara. But it came from <b>Mexico</b>! There too people decorate with marigolds at a festival.'],'झेंडू मेक्सिकोहून आला! तिथेही सणाला झेंडूची सजावट करतात.'),
+S('Cows that went to Brazil',['Portuguese traders took Indian cows to <b>Brazil</b>. Gir, Kankrej and Ongole cows are strong, do not mind the heat and give good milk. Today most of Brazil’s milk comes from cows of these families.'],'गीर, कांकरेज, ओंगोल गायी ब्राझीलला गेल्या. त्या काटक आणि भरपूर दूध देणाऱ्या.'),
+S('In or out?',['<b>To India</b>: chilli, potato, tomato, marigold, paper from China. <b>From India</b>: sugar, yoga, spices, mango, chess, zero.','When people meet, they learn from each other.'],'बाहेरून आलं: मिरची, बटाटा, झेंडू, कागद. भारतातून गेलं: साखर, योग, मसाले, बुद्धिबळ, शून्य.',()=>svg('Things that came to India and went from India',190,`<rect x="16" y="14" width="170" height="164" rx="14" fill="#d9f3ff" stroke="${K}" stroke-width="3"/><rect x="214" y="14" width="170" height="164" rx="14" fill="#ffe9b5" stroke="${K}" stroke-width="3"/>${tx(101,40,'came to India',{z:16})}${tx(299,40,'went from India',{z:16})}${[['🌶️','chilli'],['🥔','potato'],['🌼','marigold'],['📄','paper']].map(([e,t],i)=>em(58+(i%2)*86,82+(i>>1)*62,e,30)+tx(58+(i%2)*86,102+(i>>1)*62,t,{z:13})).join('')}${[['🍬','sugar'],['🥭','mango'],['♟️','chess'],['🧘','yoga']].map(([e,t],i)=>em(256+(i%2)*86,82+(i>>1)*62,e,30)+tx(256+(i%2)*86,102+(i>>1)*62,t,{z:13})).join('')}`,'#fff'))],
+'Find five things in your house that came from other lands. Ask an elder about one of them.',[
+mc(0,'What did people use for sweetness before sugar?',['Honey','Salt','Chilli','Tea'],'Bees made it.'),
+fl(0,'Boiled sugarcane juice becomes ___, brown and sweet.','jaggery|gur|gul','We put it in puran poli.'),
+mc(1,'From which country did the marigold come?',['Mexico','India','Russia','Japan'],'Now it is in every garland.'),
+fl(1,'At Dasara we make garlands of yellow and orange ___.','marigolds|marigold','Zendu!'),
+mc(2,'Which is an Indian breed of cow?',['Gir','Jersey','Holstein','Angus'],'From Gujarat.'),
+fl(2,'Indian cows became famous in ___, in South America.','Brazil','They can live in hot weather.'),
+mc(3,'Which of these went from India to the world?',['Chess','Chilli','Potato','Tomato'],'It was called chaturanga.'),
+fl(3,'Paper came to India from ___.','China','Before that people wrote on palm leaves.'),
+ma(3,'Match the thing with its first home.',[['sugar','India'],['marigold','Mexico'],['paper','China'],['chilli','South America']],'All are world travellers.'),
+ma(0,'Match the sweet with its source.',[['honey','bees'],['sugar','sugarcane'],['date jaggery','palm tree'],['raisins','grapes']],'Sweet things.'),
+or(0,'From field to kitchen.',['Sugarcane is cut','The juice is pressed','The juice is boiled','Jaggery is made','Jaggery is cleaned into sugar'],'In Maharashtra too.'),
+so(3,'To India or from India?',['To India','From India'],['marigold','potato','paper'],['sugar','zero','yoga'],'Which way?'),
+ju(0,'Unscramble: a tall sweet plant of our fields.','SUGARCANE','Kolhapur is famous for it.'),
+cr(0,'World gifts crossword',[["HONEY","Bees make it"],["SUGAR","White and sweet"],["CHESS","A game with a king and a queen"],["PAPER","We write on it"]],'We share the world.')]);
+
+cap('m58','Finding places on a grid','चौकटीवर जागा शोधणे','177–178',[
+S('Walk along the lines',['An ant walks only on the lines of a grid. To reach the laddu: <b>2 cm east</b>, then 3 cm north. It may also go north first. Both ways are 5 cm long.'],'मुंगी रेषांवरूनच चालते. 2 पूर्वेला, 3 उत्तरेला. क्रम बदलला तरी अंतर तेवढंच.'),
+S('Two numbers for a place',['Start at 0. First go <b>right</b>, then <b>up</b>. The panda is 1 right and 1 up: <b>(1, 1)</b>. The tortoise is at (4, 1).'],'आधी उजवीकडे, मग वर: (4, 1) = 4 उजवीकडे, 1 वर.',()=>svg('Zoo grid with animals at (1,1), (4,1), (2,4), (6,3)',230,(()=>{const X=c=>50+c*40,Y=r=>200-r*36;let o='';for(let i=0;i<=7;i++)o+=seg(`M${X(i)} ${Y(5)}V${Y(0)}`,i?'#b9c0d6':K,i?2:4)+tx(X(i),Y(0)+20,i,{z:14});for(let i=0;i<=5;i++)o+=seg(`M${X(0)} ${Y(i)}H${X(7)}`,i?'#b9c0d6':K,i?2:4)+(i?tx(30,Y(i)+5,i,{z:14}):'');return o+[[1,1,'🐼'],[4,1,'🐢'],[2,4,'🦒'],[6,3,'🐘'],[4,5,'🦜']].map(([c,r,e])=>`<circle cx="${X(c)}" cy="${Y(r)}" r="17" fill="#fff3d1"/>`+em(X(c),Y(r)+9,e,26)).join('')})(),'#fff')),
+S('Order matters',['(2, 4) is 2 right, 4 up. (4, 2) is 4 right, 2 up. They are <b>different</b> places!'],'(2, 4) आणि (4, 2) वेगळ्या जागा आहेत.'),
+S('How far?',['From the panda (1, 1) to the tortoise (4, 1): the row is the same, 4 − 1 = <b>3 steps east</b>. From (6, 3) to (6, 5): <b>2 steps north</b>.'],'एकाच ओळीत असतील तर फक्त पहिल्या अंकांची वजाबाकी.')],
+'Make a treasure map on squared paper. Hide a coin and give the two numbers to someone.',[
+G(()=>{const a=rnd(1,8),b=rnd(1,8);return fl(1,`Go ${a} steps right and ${b} steps up from 0. You are at (${a}, ___).`,b,'Right first, then up.')}),
+G(()=>{const a=rnd(1,4),d=rnd(2,5),r=rnd(1,6);return fl(3,`From (${a}, ${r}) to (${a+d}, ${r}) is ___ steps east.`,d,`${a+d} − ${a}`)}),
+G(()=>{const e=rnd(2,7),n=rnd(2,7);return fl(0,`The ant goes ${e} cm east and ${n} cm north. It walks ___ cm.`,e+n,`${e} + ${n}`)}),
+mc(1,'Which animal is at (2, 4) in the zoo?',['giraffe','elephant','panda','parrot'],'2 right, 4 up.'),
+mc(1,'Where is the elephant?',['(6, 3)','(3, 6)','(6, 2)','(5, 3)'],'6 right, 3 up.'),
+mc(2,'Are (3, 5) and (5, 3) the same place?',['No','Yes','Only in the zoo','Only at night'],'The order matters.'),
+fl(2,'In (7, 2) the number that tells how far UP is ___.','2','The second one.'),
+fl(3,'From (6, 3) to (6, 5) is ___ steps north.','2|two','5 − 3'),
+ma(1,'Match the animal with its place.',[['panda','(1, 1)'],['tortoise','(4, 1)'],['parrot','(4, 5)'],['elephant','(6, 3)']],'Look at the picture.'),
+ma(3,'Match the move with the change. You start at (3, 3).',[['1 step east','(4, 3)'],['1 step west','(2, 3)'],['1 step north','(3, 4)'],['1 step south','(3, 2)']],'East-west changes the first number.'),
+or(2,'Mark (5, 2) in order.',['Put your finger on 0','Go 5 steps right','Go 2 steps up','Draw a dot'],'Right, then up.'),
+so(3,'Same row or not? Compare with (2, 3).',['Same row','Another row'],['(5, 3)','(7, 3)'],['(2, 6)','(3, 2)'],'The second number tells the row.'),
+ju(0,'Unscramble: the opposite of far, like the best way for the ant.','SHORT','The … est way.'),
+cr(1,'Zoo crossword',[["PANDA","Black and white bear"],["TORTOISE","It carries its house"],["GRID","Lines that cross each other"],["ANT","It loves sugar"]],'Found it!')],
+{r:[['जागा','(right, up)'],['क्रम','(2, 4) ≠ (4, 2)'],['अंतर','same row: subtract the first numbers']]});
+
+cap('e44','Crafts, rangoli and a savings account','हस्तकला, रांगोळी, बचत खातं','129–133',[
+S('Famous crafts',['<b>Madhubani</b> painting: Bihar. <b>Paithani</b> saree: Maharashtra. <b>Blue pottery</b>: Jaipur, Rajasthan. <b>Phulkari</b>: Punjab. <b>Glass bangles</b>: Firozabad.','“Kolhapur <b>is famous for</b> leather chappals.”'],'… is famous for …: कोल्हापूर चपलांसाठी, पैठण पैठणीसाठी प्रसिद्ध.',tab('Is famous for …',[['Craft','Place'],['Madhubani painting','Bihar'],['Paithani saree','Maharashtra'],['Blue pottery','Jaipur'],['Warli painting','Palghar, Maharashtra']])),
+S('Follow the instructions',['Rangoli steps: Clean the floor. Mark <b>dots</b> in rows. Join the dots. Fill in the colours.','Instructions begin with a <b>verb</b>: clean, mark, join, fill.'],'सूचना क्रियापदाने सुरू होतात: Clean, Mark, Join, Fill.',()=>svg('Rangoli from dots to flower',170,`${[...Array(25)].map((_,i)=>`<circle cx="${36+(i%5)*28}" cy="${28+Math.floor(i/5)*28}" r="4" fill="${K}"/>`).join('')}<path d="M182 84H214" stroke="${K}" stroke-width="4"/><path d="M212 76l14 8l-14 8z" fill="${K}"/>${[...Array(8)].map((_,i)=>`<ellipse cx="308" cy="50" rx="15" ry="32" fill="${PAL[i%PAL.length]}" stroke="${RED}" stroke-width="3" transform="rotate(${i*45} 308 84)"/>`).join('')}<circle cx="308" cy="84" r="13" fill="${SUN}" stroke="${RED}" stroke-width="3"/>`,'#fff')),
+S('Money in the bank',['A <b>savings account</b> keeps your money safe. You can put money in (<b>deposit</b>) and take it out (<b>withdraw</b>). The bank adds a little more as a reward: <b>interest</b>.'],'बचत खातं: deposit = भरणे, withdraw = काढणे, interest = व्याज.',flow('Your money in a bank',[['🐷','Save at|home'],['🏦','Deposit in|the bank'],['➕','Interest|is added'],['🎒','Withdraw|when needed']])),
+S('Two useful warnings',['Never tell anyone your <b>PIN</b> or OTP, even if they say that they are from the bank. Tell an adult at once.'],'PIN किंवा OTP कुणालाही सांगू नको.')],
+'Keep a small savings book for a month: money in, money out, money left.',[
+mc(0,'What is Paithan famous for?',['Paithani sarees','Blue pottery','Glass bangles','Phulkari'],'Silk with golden borders.'),
+fl(0,'Jaipur is famous ___ blue pottery.','for','famous for'),
+mc(0,'Warli painting comes from …',['Maharashtra','Punjab','Bihar','Kerala'],'White figures on a mud wall.'),
+fl(1,'“___ the dots with lines.” (verb)','Join','An instruction begins with a verb.'),
+mc(1,'Which one is an instruction?',['Fill the flower with colour.','The flower is red.','She likes rangoli.','Was it nice?'],'It tells you what to do.'),
+mc(2,'What is interest?',['Extra money that the bank adds','A kind of bank card','The name of a bank','Money that you lose'],'A reward for saving.'),
+fl(2,'To take money out of the bank is to ___ it.','withdraw','The opposite of deposit.'),
+fl(2,'You save ₹50 and the bank adds ₹5. Now you have ₹___.','55','50 + 5'),
+mc(3,'Someone calls and asks for your PIN. What do you do?',['Do not tell, and inform an adult','Tell it quickly','Write it on the door','Send a photo of it'],'A bank never asks for it.'),
+ma(0,'Match the craft with its place.',[['Madhubani','Bihar'],['Blue pottery','Jaipur'],['Paithani','Maharashtra'],['Phulkari','Punjab']],'Pride of each place.'),
+ma(2,'Match the bank word with its meaning.',[['deposit','put money in'],['withdraw','take money out'],['interest','extra money added'],['save','keep for later']],'Words for your money.'),
+or(1,'Make a rangoli in order.',['Clean the floor','Mark the dots','Join the dots','Fill in the colours'],'Neat and bright.'),
+so(3,'Safe or not safe with money?',['Safe','Not safe'],['keeping the PIN secret','counting the change'],['sharing an OTP','writing the PIN on the card'],'Be careful.'),
+cr(2,'Bank and craft crossword',[["BANK","Keep your money here"],["SAVE","Do not spend it all"],["MONEY","Coins and notes"],["COIN","Round metal money"]],'Save today, smile tomorrow.')]);
+
+cap('w44','The web of life; one Earth, one family','जीवनाचं जाळं, एक पृथ्वी एक कुटुंब','172–176',[
+S('All are joined',['Plants need the Sun. Insects and cows eat plants. Birds eat insects. Bees help flowers to make fruit. We need them all. This is the <b>web of life</b>.','If one thread breaks, the whole web shakes.'],'झाडं, कीटक, पक्षी, प्राणी, माणसं एकमेकांवर अवलंबून: जीवनाचं जाळं.',()=>svg('Web of life around the Earth',200,(()=>{const it=['🌞','🌳','🐝','🐄','🧒','🐦','💧'];const P=it.map((_,i)=>{const a=(i*360/7-90)*Math.PI/180;return[200+138*Math.cos(a),100+76*Math.sin(a)]});let o='';P.forEach((p,i)=>P.forEach((q,j)=>{if(j>i)o+=seg(`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`,'#8fb6ff',2)}));return o+P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="21" fill="#fff" stroke="${K}" stroke-width="3"/>`+em(x,y+10,it[i],28)).join('')})(),'#fff')),
+S('The world is one family',['<b>Vasudhaiva Kutumbakam</b> is a Sanskrit saying: “The world is one family.” People, animals, trees, rivers and air all belong to it.'],'वसुधैव कुटुंबकम्: सारं जग एक कुटुंब आहे.'),
+S('The only home',['The Earth is the only planet we know that has <b>life</b>. It has air, water and the right warmth. We have no second home.'],'जीवन असलेला आपल्याला माहीत असलेला हा एकच ग्रह. हवा, पाणी आणि योग्य तापमान.'),
+S('What can I do?',['Save water. Switch off lights. Plant a tree and look after it. Say no to plastic bags. Share, repair and reuse. Be kind to animals and to people of every place.'],'पाणी-वीज वाचव, झाड लाव, प्लास्टिक टाळ, वस्तू दुरुस्त कर, सगळ्यांशी प्रेमाने वाग.',cards('My promises to the Earth',[['💧','save|water'],['🌱','plant a|tree'],['🛍️','cloth|bag'],['♻️','reuse and|repair']]))],
+'Make one promise to the Earth and keep it for 7 days. Tick it every day.',[
+mc(0,'What happens if all bees disappear?',['Many plants cannot make fruit','More fruit will grow','Nothing at all','It will rain more'],'Bees carry pollen.'),
+fl(0,'Plants, animals and people depend on each other. This is the ___ of life.','web','Like a spider’s.'),
+mc(1,'What does Vasudhaiva Kutumbakam mean?',['The world is one family','The Sun is hot','Study every day','Water is life'],'From ancient India.'),
+fl(1,'Vasudha means the Earth and kutumb means ___.','family','We are all related.'),
+mc(2,'Why can we live on the Earth?',['It has air, water and the right warmth','It is flat','It is made of gold','It has roads'],'Three needs of life.'),
+fl(2,'The Earth is the only planet that we know to have ___.','life','Plants, animals and us.'),
+mc(3,'Which one helps the Earth?',['Taking a cloth bag to the market','Burning plastic','Leaving the tap open','Throwing waste in a river'],'Small steps matter.'),
+fl(3,'Close the ___ while you brush your teeth.','tap','Save water.'),
+ma(0,'Match who needs whom.',[['cow','grass'],['bee','flowers'],['frog','insects'],['fish','clean water']],'The web of life.'),
+ma(3,'Match the waste with the better way.',[['plastic bag','cloth bag'],['paper used on one side','write on the other side'],['torn shirt','mend it'],['peels and leaves','compost']],'Nothing goes to waste.'),
+or(0,'Order a food chain.',['Sun','grass','grasshopper','frog','snake'],'Who eats whom?'),
+so(3,'Good or bad for the Earth?',['Good','Bad'],['planting trees','walking to school','repairing toys'],['burning plastic','wasting food'],'Choose well.'),
+ju(1,'Unscramble: parents, children, grandparents, and the whole world.','FAMILY','Kutumb'),
+cr(2,'One Earth crossword',[["EARTH","Our only home"],["LIFE","Only the Earth is known to have it"],["WATER","Two glasses more, please!"],["AIR","We breathe it"]],'We are one family.')]);
+
+cap('m59','Tables and pictographs','तक्ते आणि चित्रालेख','179–182',[
+S('Collect and write',['Samaira asked friends: “How many hours do you watch TV?” She wrote the answers in a <b>table</b>. Information that we collect is <b>data</b>.','To count quickly make <b>tally marks</b>: four lines and a line across = 5.'],'गोळा केलेली माहिती = data. मोजताना पाचाच्या गटात रेघा (tally) मार.',tab('TV time of 35 friends (an example)',[['Hours','Children'],['less than half','8'],['half to 1','12'],['1 to 2','10'],['more than 2','5']])),
+S('One picture for many',['A shop has 45 toys. We cannot draw 45 pictures! Let one picture stand for <b>5</b> toys. Then 9 pictures = 9 × 5 = 45. This is the <b>scale</b>.'],'1 चित्र = 5 वस्तू. 9 चित्रं = 45. यालाच scale म्हणतात.',()=>svg('Pictograph: one picture for 5 things',180,`${[['Toys','🧸',6],['Games','🎲',4],['Balls','⚽',7]].map(([l,e,n],r)=>`${tx(24,48+r*46,l,{a:'start',z:16})}${[...Array(n)].map((_,i)=>em(116+i*38,52+r*46,e,28)).join('')}${seg(`M14 ${62+r*46}H386`,'#cfd3e0',2)}`).join('')}${tx(200,170,'1 picture = 5 things',{z:16,c:'#c9301f'})}`,'#fff')),
+S('Read it',['Toys: 6 × 5 = <b>30</b>. Games: 4 × 5 = 20. Balls: 7 × 5 = 35. More balls than games: 35 − 20 = <b>15</b>, or 3 pictures × 5.'],'चित्रं मोज आणि scale ने गुण. फरक: जास्तीची चित्रं × 5.'),
+S('Choose the scale',['For numbers such as 12, 18, 24 let one picture stand for <b>6</b> or 3. A scale that divides all numbers is best. <b>Half</b> a picture can show half of the scale.'],'सगळ्या संख्यांना भागणारा scale निवड.')],
+'Ask 15 people their favourite fruit. Make a table with tally marks and a pictograph.',[
+G(()=>{const s=pick([3,5,10]),n=rnd(3,9);return fl(1,`One picture stands for ${s} bikes. ${n} pictures = ___ bikes`,s*n,`${n} × ${s}`)}),
+G(()=>{const s=pick([3,5,10]),n=rnd(3,9);return fl(3,`One picture stands for ${s} books. For ${s*n} books draw ___ pictures.`,n,`${s*n} ÷ ${s}`)}),
+G(()=>{const s=pick([3,4,5]),a=rnd(5,9),b=rnd(1,4);return fl(2,`One picture = ${s} bikes. Friday has ${a} pictures and Wednesday ${b}. Friday has ___ more bikes.`,(a-b)*s,`${a-b} pictures × ${s}`)}),
+mc(0,'What do we call information that we collect?',['data','scale','title','grid'],'Then we put it in a table.'),
+fl(0,'In our TV table, ___ children watch for more than 2 hours.','5|five','The last row.'),
+mc(0,'In our TV table, how many children watch for more than 1 hour?',['15','10','5','27'],'10 + 5'),
+mc(1,'Why do we use a scale?',['To show large numbers with few pictures','To weigh things','To make it colourful','To hide the numbers'],'Less drawing.'),
+fl(2,'In the shop pictograph there are ___ toys.','30','6 × 5'),
+mc(3,'Which is the best scale for 20, 35 and 50?',['5','3','8','7'],'It divides all of them.'),
+ma(2,'One picture = 5. Match.',[['3 pictures','15'],['8 pictures','40'],['half of 2 pictures','5'],['10 pictures','50']],'Multiply by 5.'),
+ma(3,'Match the numbers with a good scale.',[['10, 30, 70','10'],['8, 12, 20','4'],['6, 9, 15','3'],['14, 21, 35','7']],'It must divide each one.'),
+or(0,'Make a pictograph in order.',['Ask the question','Write the answers in a table','Choose a scale','Draw the pictures','Write the title and the scale'],'Ask, sort, draw.'),
+so(1,'Needed in a pictograph or not?',['Needed','Not needed'],['title','scale','rows of pictures'],['price of the paper','your address'],'What helps the reader?'),
+cr(0,'Data crossword',[["DATA","Facts and numbers that you collect"],["TABLE","It has rows and columns"],["SCALE","1 picture = 5 things"],["COUNT","Find how many"]],'Ask and count!')],
+{r:[['वाचणे','number = pictures × scale'],['काढणे','pictures = number ÷ scale']]});
+
+cap('a15','Dance that tells feelings and stories','नृत्यातून भावना आणि गोष्ट','158–169',[
+S('Eyes speak',['In Indian dance the <b>eyes and eyebrows</b> show feelings. Joy: eyes shine. Anger: eyes wide, eyebrows up. Shyness: eyes down. A secret: eyes go to the corner.'],'डोळे आणि भुवया भावना दाखवतात: आनंद, राग, लाज, गुपित.',()=>svg('Eyes and eyebrows for joy, anger, sadness and a secret',160,`${[['joy',60,'M-26 -30q12 -12 24 0M2 -30q12 -12 24 0',0,'M-14 26q14 14 28 0'],['anger',155,'M-26 -38L-4 -28M4 -28L26 -38',0,'M-14 32q14 -12 28 0'],['sad',250,'M-26 -26L-4 -36M4 -36L26 -26',0,'M-14 34q14 -14 28 0'],['secret',345,'M-26 -34q12 -8 22 0M4 -34q12 -8 22 0',6,'M-10 28H12']].map(([t,x,b,e,m])=>`<g transform="translate(${x} 68)"><circle r="46" fill="#f3c08e" stroke="${K}" stroke-width="3"/><path d="${b}" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>${[-15,15].map(q=>`<ellipse cx="${q}" cy="-10" rx="11" ry="${t=='anger'?10:7}" fill="#fff" stroke="${K}" stroke-width="2"/><circle cx="${q+e}" cy="-10" r="4.5" fill="${K}"/>`).join('')}<path d="${m}" fill="none" stroke="${RED}" stroke-width="5" stroke-linecap="round"/></g>${tx(x,142,t,{z:16})}`).join('')}`,'#fff')),
+S('Hands and senses',['Hand signs (<b>hastas</b>) can show a flower, a bird or a deer. Show your five senses too: <b>see</b> a rainbow, <b>hear</b> thunder, <b>smell</b> a flower, <b>taste</b> a mango, <b>feel</b> the rain.'],'हस्तमुद्रांनी फूल, पक्षी, हरीण दाखवता येतं. पाच ज्ञानेंद्रियांनीही गोष्ट सांग.'),
+S('Props, real and imaginary',['Garba has <b>sticks</b> (dandiya), Cheraw of Mizoram has <b>bamboo poles</b>, a dupatta can be a peacock’s tail. Dancers also play with an <b>imaginary</b> ball that you can almost see!'],'गरब्याला दांडिया, मिझोरामच्या चेराव नृत्याला बांबू. कधी चेंडू फक्त कल्पनेतला!',cards('Props in dance',[['🥢','dandiya|sticks'],['🎋','bamboo|poles'],['🧣','dupatta|peacock tail'],['⚽','imaginary|ball']])),
+S('A story in dance',['Choose a short story. Divide it into 4 parts. For each part choose a feeling, a movement and a tempo. Also learn a dance of a <b>neighbouring</b> state and compare it with yours.'],'गोष्टीचे 4 भाग कर. प्रत्येकाला भावना, हालचाल आणि वेग ठरव.')],
+'Dance the story of the thirsty crow without words. Can your family guess it?',[
+mc(0,'Which part of the face shows most feelings in dance?',['Eyes and eyebrows','Ears','Hair','Chin'],'Eyes speak.'),
+fl(0,'Wide eyes and raised eyebrows often show ___. (anger / sleep)','anger','“Go away!”'),
+mc(1,'Hand signs in dance are called …',['hastas','talas','ragas','props'],'Mudras of the hand.'),
+fl(1,'We have ___ senses.','5|five','See, hear, smell, taste, touch.'),
+mc(2,'Which dance uses bamboo poles?',['Cheraw of Mizoram','Lavani','Kathak','Bihu'],'Step in and out in time!'),
+fl(2,'Things that a dancer holds or uses are called ___.','props|prop','Sticks, pots, dupattas.'),
+mc(3,'How do you make a story into a dance?',['Divide it into parts and choose movements','Read it loudly','Write it ten times','Draw a map'],'Feeling, movement, tempo.'),
+fl(3,'Goa, Gujarat and Karnataka are ___ states of Maharashtra. (next to it)','neighbouring|neighbour|neighboring','Learn their dances too.'),
+ma(0,'Match the feeling with the action.',[['joy','shining eyes'],['fear','stepping back, trembling'],['sorrow','head down'],['wonder','open mouth, raised hands']],'Try them in a mirror.'),
+ma(1,'Match the sense with the action.',[['see','a rainbow'],['hear','thunder'],['smell','a rose'],['taste','a mango']],'Which sense?'),
+or(3,'Dance the thirsty crow in order.',['The crow is thirsty','It finds a pot with little water','It drops in stones','The water comes up','The crow drinks and flies away'],'Every part has a feeling.'),
+so(2,'Real or imaginary prop?',['Real','Imaginary'],['dandiya','bamboo pole','dupatta'],['a ball nobody can see','a flower shown only by hands'],'Can you touch it?'),
+ju(0,'Unscramble: joy, anger and fear are …','EMOTIONS','Feelings'),
+cr(0,'Expression crossword',[["ANGRY","Eyes wide, eyebrows up"],["EYES","You see with them"],["SMILE","A happy mouth"],["BRAVE","Not afraid"]],'Speak without words.')]);
+
+cap('w45','Looking back: Units 1 and 2','उजळणी, Unit 1 आणि 2','धडे 1–4',[
+S('Water and rivers',['Water goes round: the Sun <b>evaporates</b> it, clouds form, rain falls, rivers carry it to the sea. The <b>Godavari</b> begins at Trimbakeshwar near Nashik and flows to the Bay of Bengal.'],'जलचक्र: बाष्पीभवन → ढग → पाऊस → नदी → समुद्र. गोदावरी त्र्यंबकेश्वरला उगम पावते.',flow('The water cycle',[['☀️','Sun heats|water'],['☁️','Clouds|form'],['🌧️','Rain|falls'],['🏞️','Rivers to|the sea']])),
+S('Clean and healthy',['Germs live in dirty water. <b>Boil</b> or filter it before you drink. Wash your hands with soap. Eat grains, dal, vegetables, fruit and milk: a <b>balanced</b> meal.'],'पाणी उकळून पी, हात साबणाने धू, संतुलित आहार घे.'),
+S('School and friends',['At school we share, take turns and help. If someone <b>bullies</b> you or anybody else, tell a teacher or a parent. Everybody is good at something.'],'त्रास देणाऱ्याबद्दल शिक्षकांना किंवा आई-बाबांना सांग. प्रत्येकात काहीतरी खास असतं.'),
+S('A green school',['<b>Wet waste</b> (peels, leaves) becomes compost. <b>Dry waste</b> (paper, plastic, metal) can be recycled. Trees and light-coloured walls keep a school cool. Close a dripping tap, and collect rainwater.'],'ओला कचरा → खत, सुका कचरा → पुनर्वापर. झाडांनी शाळा थंड राहते. गळका नळ बंद कर.',cards('A green school',[['🍌','wet waste|to compost'],['📦','dry waste|to recycle'],['🌳','trees give|shade'],['🚰','close|the tap']]))],
+'Choose one chapter that you liked best this year. Explain it to someone in two minutes.',[
+mc(0,'What does the Sun do to the water in a pond?',['It changes some of it into vapour','It makes it salty','It freezes it','It makes fish'],'Evaporation.'),
+fl(0,'The Godavari begins near the city of ___ in Maharashtra.','Nashik|Nasik','At Trimbakeshwar.'),
+fl(0,'Rivers carry water to the ___.','sea|ocean','And then the cycle begins again.'),
+mc(1,'How do we make water safe to drink?',['Boil it','Cool it','Colour it','Shake it'],'Heat kills germs.'),
+fl(1,'Wash your hands with ___ before you eat.','soap','20 seconds at least.'),
+mc(2,'A child troubles your friend every day. What do you do?',['Tell a teacher and stay with your friend','Laugh','Run away','Hit the child'],'Help and speak up.'),
+fl(2,'Waiting while others play first is called taking ___.','turns|turn','Fair for all.'),
+mc(3,'Where do banana peels go?',['In wet waste','In dry waste','On the road','In the river'],'They become compost.'),
+fl(3,'Peels and leaves slowly turn into ___, food for plants.','compost|manure','Worms and microbes help.'),
+ma(3,'Match the thing with the best place for it.',[['old newspaper','recycling'],['vegetable peels','compost pit'],['rainwater','storage tank'],['good old book','another child']],'Nothing is waste.'),
+ma(1,'Match the food with how it helps.',[['dal and eggs','help us to grow'],['rice and roti','give energy'],['fruit and vegetables','protect from illness'],['milk','makes bones strong']],'A balanced plate.'),
+or(0,'Order the water cycle.',['The Sun heats the sea','Vapour rises','Clouds form','Rain falls','Rivers flow to the sea'],'Round and round.'),
+so(1,'Safe or not safe to drink?',['Safe','Not safe'],['boiled water','filtered water'],['water from a dirty pond','water with insects','muddy flood water'],'Think of germs.'),
+cr(3,'Look back crossword',[["GREEN","A school with many trees is a … school"],["WASTE","Sort it into wet and dry"],["RIVER","Godavari is one"],["TREES","They give shade"]],'You know a lot!')]);
+
+cap('e45','What can I do now? Units 3 to 5','Self-assessment 2, Unit 3–5 उजळणी','135–138',[
+S('Check yourself',['Can I read a poem with actions? Can I guess a new word from the sentence? Can I answer in English? Can I write a paragraph alone? Write: <b>yes</b>, <b>with help</b>, or <b>not yet</b>.','“Not yet” only shows what to practise next.'],'स्वतःला विचार: जमतं, मदतीने जमतं की अजून नाही? “अजून नाही” म्हणजे पुढचा सराव.',tab('My report',[['I can …','Mark'],['read a poem aloud','😀 🙂 🌱'],['use a dictionary','😀 🙂 🌱'],['answer in English','😀 🙂 🌱'],['write a paragraph','😀 🙂 🌱']])),
+S('Stories we met',['The gilli-danda story (a game), <b>The Decision of the Panchayat</b> (the well and the water), <b>Vocation</b> (hawker, gardener, watchman) and <b>Glass Bangles</b> (Ravi and Ananya).'],'पंचायतीचा निर्णय, Vocation, Glass Bangles: गोष्टी आठव.',flow('Four things to remember',[['⚖️','Be|honest'],['🧺','Respect all|work'],['⭕','Old and new|together'],['🏏','Play|fair']])),
+S('Grammar we learnt',['mine–yours–hers, prepositions, <b>-less</b>, <b>taller than</b>, WH questions, <b>had + third form</b>, commas and capitals.'],'व्याकरण: mine/yours, -less, taller than, WH, had + तिसरं रूप.'),
+S('My reading list',['Write the names of books and poems that you read, and <b>one reason</b> why you liked each. “I liked it <b>because</b> it made me laugh.”'],'वाचलेली पुस्तकं आणि आवडण्याचं एक कारण लिही: because …')],
+'Fill in the report for yourself. Choose one “not yet” and make a plan for this week.',[
+mc(0,'What does “not yet” tell you?',['What to practise next','That you failed','That you must stop','Nothing'],'Learning takes time.'),
+fl(0,'To find the meaning of a new word, use a ___.','dictionary','ABC order.'),
+mc(1,'In which story did a neighbour sell a well but not the water?',['The Decision of the Panchayat','Glass Bangles','Vocation','The gilli-danda story'],'He was caught by his own trick.'),
+fl(1,'Ananya is the daughter of ___.','Ravi','Glass artisan of Firozabad.'),
+mc(1,'Who swings a lantern at night in the poem?',['The watchman','The hawker','The gardener','The teacher'],'Vocation.'),
+fl(2,'This is my book. It is ___.','mine','One word.'),
+fl(2,'without hope = ___','hopeless','-less'),
+mc(2,'When we reached the station, the train … .',['had left','has leave','leaves','leaving'],'First the train, then we.'),
+fl(3,'I liked the book ___ it made me laugh.','because|as|since','Give a reason.'),
+ma(1,'Match the text with its idea.',[['Decision of the Panchayat','honesty wins'],['Vocation','a child’s wishes'],['Glass Bangles','old and new together'],['The gilli-danda story','joy of a street game']],'What was it about?'),
+ma(2,'Match the sentence with the grammar.',[['The pen is hers','who owns it'],['She is taller than me','comparing'],['He had eaten','first action in the past'],['The cat is under the bed','place']],'Name it.'),
+or(3,'Order how to choose and read a book.',['Look at the cover and the title','Read the first page','Read the whole book','Tell a friend why you liked it'],'Happy reading!'),
+so(2,'Correct or not correct?',['Correct','Not correct'],['The red cap is yours.','He goes to school.','She sang sweetly.'],['The birds is flying.','He is tallest than me.'],'Check the grammar.'),
+cr(3,'Reader’s crossword',[["POEM","It has rhythm and lines"],["PAGE","A book has many"],["STORY","It has a beginning and an end"],["TITLE","The name of a book"]],'Keep reading!')]);
+
+cap('m60','Bar graphs','स्तंभालेख','183–187',[
+S('Bars instead of pictures',['Sheela showed her day with bars. The <b>line at the bottom</b> shows the activities. The <b>standing line</b> shows the hours. A taller bar means more. This is a <b>bar graph</b>.'],'उंच स्तंभ = जास्त. खालची रेषा: काय, उभी रेषा: किती.',()=>vbars('Bar graph of a day in hours',10,2,[['Sleep',9],['School',6],['Study',2],['Play',4],['Other',3]],'hours')),
+S('Read a bar graph',['Look at the <b>top</b> of the bar and go straight to the number on the left. Sleep: 9 hours. School: 6 hours. All bars together: 9 + 6 + 2 + 4 + 3 = <b>24 hours</b>.'],'स्तंभाच्या टोकावरून डावीकडचा आकडा वाच. सगळे मिळून 24 तास.'),
+S('Food that was wasted',['A school hostel measured wasted food for five days. If 1 kg can feed 3 children, then 40 kg could feed 40 × 3 = <b>120 children</b>!','Take only what you can eat.'],'1 किलो अन्न = 3 मुलांचं जेवण. 40 किलो वाया = 120 मुलांचं जेवण गेलं.',()=>vbars('Bar graph of wasted food in kg',12,2,[['Mon',8],['Tue',6],['Wed',12],['Thu',10],['Fri',4]],'kg (an example)')),
+S('Draw your own',['Draw two lines. Write the names below, with equal gaps. Choose a <b>scale</b>: 1 square = 1 hour or 2 kg. Bars must have the <b>same width</b>. Write a title.'],'स्तंभांची रुंदी आणि अंतर सारखं हवं. scale आणि शीर्षक लिही.')],
+'Make a bar graph of your own day. Do all the bars add up to 24 hours?',[
+fl(0,'In the graph of the day, school takes ___ hours.','6|six','Look at the top of the bar.'),
+mc(0,'Which bar in the day graph is the shortest?',['Study','Sleep','Play','Other'],'2 hours.'),
+fl(1,'Sleep takes ___ hours more than play.','5|five','9 − 4'),
+mc(1,'The bars of one full day must add up to …',['24 hours','12 hours','60 hours','100 hours'],'One day.'),
+fl(2,'In the food graph, how many kg were wasted on Wednesday? ___','12','The tallest bar.'),
+fl(2,'All five days together: ___ kg','40','8 + 6 + 12 + 10 + 4'),
+G(()=>{const k=rnd(4,20);return fl(2,`1 kg of food can feed 3 children. ${k} kg can feed ___ children.`,3*k,`${k} × 3`)}),
+G(()=>{const s=pick([2,5,10]),n=rnd(3,9);return fl(3,`Scale: 1 square = ${s} kg. A bar of ${n} squares shows ___ kg.`,s*n,`${n} × ${s}`)}),
+mc(3,'What must be the same for all bars?',['The width','The height','The number','The name'],'Only then is the graph fair.'),
+ma(2,'Match the day with the waste in our graph.',[['Monday','8 kg'],['Tuesday','6 kg'],['Thursday','10 kg'],['Friday','4 kg']],'Read the bars.'),
+ma(0,'Match the part of the graph with its work.',[['line at the bottom','names of things'],['standing line','numbers'],['height of the bar','how many'],['title','what the graph is about']],'Parts of a bar graph.'),
+or(3,'Draw a bar graph in order.',['Collect the data','Draw two lines','Choose a scale','Draw bars of equal width','Write the title'],'Neat and clear.'),
+so(1,'True or false for the day graph?',['True','False'],['Sleep is the tallest bar','Play is more than study'],['Study is 6 hours','School is less than play'],'Read the numbers.'),
+cr(0,'Graph crossword',[["GRAPH","A picture of numbers"],["BAR","The taller it is, the more it shows"],["HOURS","24 in a day"],["WASTE","Do not … food"]],'Numbers you can see.')],
+{r:[['वाचणे','top of the bar → number on the left'],['scale','value = squares × scale']]});
+
+cap('p15','Lying asanas and the lion’s roar','झोपून करायची आसनं, सिंहगर्जना','158–165',[
+S('On the stomach',['<b>Sarpasana</b> (snake): lie on your stomach, lock your fingers behind you, breathe in and lift the head and chest.','<b>Tiryaka Bhujangasana</b>: palms near the chest, rise up, breathe out and look over one shoulder to the opposite heel.'],'सर्पासन: पाठीमागे हात गुंफून छाती उचल. तिर्यक भुजंगासन: वर उठून खांद्यावरून विरुद्ध टाचेकडे बघ.',()=>svg('Sarpasana: lying on the stomach with lifted chest',150,`<rect y="122" width="400" height="28" fill="#cdeab8"/><path d="M340 114H214Q170 114 138 74" fill="none" stroke="${BLU}" stroke-width="20" stroke-linecap="round"/><path d="M340 114H230" stroke="${K}" stroke-width="16" stroke-linecap="round"/><circle cx="122" cy="56" r="15" fill="${SKIN}"/><path d="M146 80Q180 74 222 92" fill="none" stroke="${SKIN}" stroke-width="8" stroke-linecap="round"/>${tx(74,30,'chest up',{z:15})}${tx(262,74,'fingers locked',{z:15})}${em(340,60,'🐍',34)}`)),
+S('The fish',['<b>Matsyasana</b>: from Padmasana lean back on your elbows, lift the chest and rest the top of the head lightly on the floor. Learn it only with a <b>teacher</b>, because the neck must be safe.'],'मत्स्यासन: फक्त शिक्षकांसोबत, मानेची काळजी घे.'),
+S('Roar like a lion',['<b>Simha Garjana</b>: sit in Vajrasana with knees apart, palms on the floor. Breathe in through the nose. Open the mouth wide, put out the tongue and say “<b>aaaah</b>” like a lion. Do it 5 times.','It is good for the voice, and fun!'],'सिंहगर्जना: जीभ बाहेर काढून “आऽऽ” गर्जना, 5 वेळा. आवाज स्पष्ट होतो.',flow('The lion’s roar',[['🧎','Sit in|Vajrasana'],['👃','Breathe|in'],['👅','Tongue|out'],['🦁','Aaaah!|5 times']])),
+S('Rest well',['After asanas on the stomach relax in <b>Makarasana</b>. At the end lie on your side in Matsya Kridasana, one knee bent, or on your back in Shavasana. Breathe normally.'],'पोटावरच्या आसनांनंतर मकरासन. शेवटी मत्स्यक्रीडासन किंवा शवासन.')],
+'Do the lion’s roar five times with your family. Then rest in Makarasana for one minute.',[
+mc(0,'Sarpa means …',['snake','fish','lion','crocodile'],'The body looks like it.'),
+fl(0,'In Sarpasana you lift your head and ___.','chest','While you breathe in.'),
+mc(1,'Which asana is named after a fish?',['Matsyasana','Sarpasana','Makarasana','Gomukhasana'],'Matsya = fish'),
+fl(1,'Learn Matsyasana only with a teacher, to keep your ___ safe.','neck|head','Do not put your weight on it.'),
+mc(2,'What sound do you make in Simha Garjana?',['aaaah','zzzz','mmmm','ssss'],'Like a lion.'),
+fl(2,'In the lion’s roar the ___ comes out of the mouth.','tongue','Wide open!'),
+fl(2,'We repeat the lion’s roar ___ times.','5|five','Loud and clear.'),
+mc(3,'Where do we rest after asanas on the stomach?',['In Makarasana','In Utkatasana','Standing','While running'],'Like a crocodile in the sun.'),
+fl(3,'While resting, breathe ___. (normally / fast)','normally','Slow and quiet.'),
+ma(1,'Match the asana with the animal.',[['Matsyasana','fish'],['Simha Garjana','lion'],['Makarasana','crocodile'],['Bhujangasana','cobra']],'Animals teach yoga.'),
+ma(3,'Match the position with the asana.',[['on the stomach','Sarpasana'],['on the back','Shavasana'],['sitting','Gomukhasana'],['standing','Trikonasana']],'How do you begin?'),
+or(0,'Do Sarpasana in order.',['Lie on your stomach','Lock your fingers behind you','Breathe in and lift the chest','Breathe out and come down','Rest in Makarasana'],'Slowly.'),
+so(3,'Active or resting?',['Active','Resting'],['Sarpasana','Simha Garjana'],['Shavasana','Makarasana','Matsya Kridasana'],'Work, then rest.'),
+cr(2,'Animal yoga crossword',[["LION","It roars"],["SNAKE","It has no legs"],["FISH","It breathes in water"],["TONGUE","You taste with it"]],'Roar and relax!')]);

@@ -1,0 +1,258 @@
+// Week 14
+addWeek(14);
+const jumps=(y,step,to,c,up)=>[...Array(Math.floor(to/step))].map((_,i)=>{const a=24+i*step*14.6,b=24+(i+1)*step*14.6;return`<path d="M${a} ${y}Q${(a+b)/2} ${y+(up?-step*9:step*9)} ${b} ${y}" fill="none" stroke="${c}" stroke-width="3.5"/>`}).join('');
+cap('m53','Factors, multiples and common multiples','अवयव, पट आणि सामाईक पट','164–166',[
+S('Factors from arrays',['12 dots can stand in rows: 1 × 12, 2 × 6, 3 × 4. So <b>1, 2, 3, 4, 6, 12</b> are the <b>factors</b> of 12. Each divides 12 with nothing left.','12 is a <b>multiple</b> of each of them.'],'12 ला बाकी न उरता भागणाऱ्या संख्या = अवयव. 12 हा त्यांचा पट.',()=>svg('Arrays of 12: 1 by 12, 2 by 6 and 3 by 4',140,`${[[20,1,12],[20,2,6],[230,3,4]].map(([x,r,c],k)=>{const y=[16,62,52][k];return[...Array(r*c)].map((_,i)=>`<circle cx="${x+10+(i%c)*26}" cy="${y+Math.floor(i/c)*26}" r="9" fill="${[RED,BLU,GRN][k]}" stroke="${K}" stroke-width="2"/>`).join('')}).join('')}${tx(364,22,'1 × 12',{z:14})}${tx(95,124,'2 × 6',{z:15})}${tx(368,84,'3 × 4',{z:15})}`,'#fff')),
+S('Prime numbers',['13 dots make only one array: 1 × 13. A number with exactly <b>two</b> factors, 1 and itself, is a <b>prime number</b>: 2, 3, 5, 7, 11, 13 …'],'फक्त 1 आणि स्वतः असे दोनच अवयव = मूळ संख्या: 2, 3, 5, 7, 11, 13.'),
+S('The rabbit and the frog',['The rabbit jumps by 4, the frog by 3, both from 0. They touch the same numbers at <b>12</b>, 24, 36 … These are the <b>common multiples</b> of 3 and 4.'],'ससा 4 च्या, बेडूक 3 च्या उड्या. दोघे 12, 24, 36 वर भेटतात: सामाईक पट.',()=>svg('Jumps of 4 and jumps of 3 meet at 12 and 24',150,`${seg('M20 76H380',K,3)}${jumps(76,4,24,BLU,1)}${jumps(76,3,24,GRN,0)}${[0,12,24].map(n=>`<circle cx="${24+n*14.6}" cy="76" r="8" fill="${RED}" stroke="${K}" stroke-width="2"/>${tx(24+n*14.6-(n==24?0:0),n?120:120,n,{z:17,c:'#c9301f'})}`).join('')}${tx(90,30,'by 4',{z:15,c:'#1f4fa8'})}${tx(110,140,'by 3',{z:15,c:'#1f7a35'})}`,'#fff')),
+S('A shortcut',['Write both lists. 4: 4, 8, <b>12</b>, 16, 20, <b>24</b>. 6: 6, <b>12</b>, 18, <b>24</b>. Common: 12, 24, 36 …','The product of two numbers is always one of their common multiples: 3 × 5 = 15.'],'दोन्ही पाढे लिही आणि सारख्या संख्या निवड. गुणाकार हा नेहमी सामाईक पट असतो.')],
+'Clap on multiples of 3 and jump on multiples of 4 while you count to 36. When do you do both?',[
+G(()=>{const [a,b,l]=pick([[2,3,6],[4,6,12],[3,4,12],[6,8,24],[6,9,18],[5,8,40],[3,6,6],[9,12,36]]);return fl(2,`The first common multiple of ${a} and ${b} is ___`,l,'Write both tables.')}),
+G(()=>{const n=rnd(3,9),k=rnd(4,9);return fl(0,`The ${k}th multiple of ${n} is ___`,n*k,`${n} × ${k}`)}),
+G(()=>{const [n,f]=pick([[14,'1, 2, 7, 14'],[10,'1, 2, 5, 10'],[15,'1, 3, 5, 15'],[8,'1, 2, 4, 8']]);return fl(0,`The factors of ${n} are 1, … How many factors does it have? ___`,4,f)}),
+mc(0,'Which list has all the factors of 12?',['1, 2, 3, 4, 6, 12','2, 3, 4, 6','12, 24, 36','1, 12'],'Pairs: 1 and 12, 2 and 6, 3 and 4.'),
+mc(1,'Which number is prime?',['13','15','9','12'],'Only 1 × 13.'),
+fl(1,'A prime number has exactly ___ factors.','2|two','1 and itself.'),
+mc(1,'The only even prime number is …',['2','4','6','10'],'All other even numbers divide by 2.'),
+fl(3,'Sher Khan hunts every 3rd day and Bagheera every 5th day. They first hunt together on day ___.','15','3 × 5'),
+ma(3,'Match the pair with its first common multiple.',[['2 and 5','10'],['3 and 9','9'],['8 and 12','24'],['4 and 5','20']],'Check both tables.'),
+ma(0,'Match the number with a factor pair.',[['20','4 × 5'],['32','4 × 8'],['54','6 × 9'],['25','5 × 5']],'Factor × factor'),
+or(2,'Order the common multiples of 3 and 4.',['12','24','36','48'],'Add 12 each time.'),
+so(1,'Prime or not?',['Prime','Not prime'],['7','11','17'],['9','15','21'],'Can you make another array?'),
+ju(0,'Unscramble: a number that divides another completely.','FACTOR','3 is one of 12.'),
+cr(2,'Jumps crossword',[["JUMP","A rabbit does it"],["FROG","It says croak"],["RABBIT","Long ears, soft fur"],["PRIME","It has just two factors"]],'Jump along!')],
+{r:[['अवयव','factor × factor = number'],['मूळ संख्या','only 1 and itself'],['सामाईक पट','numbers in both tables']]});
+
+cap('e40','Glass Bangles','Glass Bangles, धडा वाचणे','119–122',[
+S('The town of glass',['Read the lesson on pages 120 to 122. <b>Firozabad</b> in Uttar Pradesh is famous for glass bangles. <b>Ravi</b> is a skilled glass <b>artisan</b>. His family has done this work for years.'],'उत्तर प्रदेशातलं फिरोझाबाद काचेच्या बांगड्यांसाठी प्रसिद्ध. रवी कुशल कारागीर (artisan).'),
+S('How a bangle is made',['Glass is heated in a <b>furnace</b> till it is soft. It is shaped into bangles. Colours and designs are added. Then it <b>cools</b>.'],'भट्टीत काच वितळवतात, आकार देतात, रंग-नक्षी करतात, थंड करतात.',flow('Making a glass bangle',[['🔥','Heat the|glass'],['⭕','Shape|it'],['🎨','Add colour,|design'],['❄️','Cool|it']])),
+S('Old and new together',['His daughter <b>Ananya</b> wants modern designs: flowers and geometric shapes. At first Ravi is <b>hesitant</b>. Then he sees how beautiful they are. They make a special Diwali collection with both.'],'अनन्या जुनी आणि नवी नक्षी एकत्र करते. रवी आधी साशंक (hesitant), मग त्यालाही आवडतं.',()=>svg('Traditional and modern bangles',140,`${[[70,RED,SUN],[165,BLU,W],[260,GRN,SUN],[340,'#b04fc4',W]].map(([x,c,d],i)=>`<circle cx="${x}" cy="66" r="40" fill="none" stroke="${K}" stroke-width="17"/><circle cx="${x}" cy="66" r="40" fill="none" stroke="${c}" stroke-width="12"/>${[...Array(12)].map((_,k)=>{const a=k*Math.PI/6,px=x+40*Math.cos(a),py=66+40*Math.sin(a);return i%2?`<rect x="${px-3.5}" y="${py-3.5}" width="7" height="7" fill="${d}" transform="rotate(45 ${px} ${py})"/>`:`<circle cx="${px}" cy="${py}" r="3.6" fill="${d}"/>`}).join('')}`).join('')}${tx(116,134,'old designs',{z:14})}${tx(300,134,'new designs',{z:14})}`,'#fff')),
+S('Good for everyone',['People love the new bangles. On Diwali night the two watch with <b>pride</b>. More orders bring more work: for artisans, packers and drivers. One good idea helped the whole <b>community</b>.'],'नव्या बांगड्या लोकप्रिय झाल्या. कारागीर, पॅकिंग आणि वाहतूक: सगळ्यांना जास्त काम.')],
+'Design your own bangle. Draw it, colour it and write three sentences about it.',[
+mc(0,'What is Firozabad famous for?',['Glass bangles','Mangoes','Carpets','Ships'],'It is in Uttar Pradesh.'),
+fl(0,'A person who makes things with skill by hand is an ___.','artisan|artist','Ravi is one.'),
+mc(1,'Where is the glass heated?',['In a furnace','In a fridge','In the Sun','In a river'],'It is very, very hot.'),
+fl(1,'After shaping, the bangles must ___ down.','cool','Then they become hard.'),
+mc(2,'What did Ananya want to do?',['Mix old and new designs','Close the workshop','Make plastic toys','Leave the town'],'Floral patterns and geometric shapes.'),
+fl(2,'Ravi was not sure at first. He was ___.','hesitant|initially hesitant','Later he liked the designs.'),
+mc(3,'How did the new bangles help the town?',['More people got work','The shops closed','Fewer bangles were made','Diwali was stopped'],'Artisans, packers, drivers.'),
+fl(3,'Ravi and Ananya made the special collection for the festival of ___.','Diwali|Deepavali','The festival of lights.'),
+ma(2,'Match the person or place with the fact.',[['Ravi','glass artisan'],['Ananya','his daughter'],['Firozabad','town of bangles'],['customers','loved the new designs']],'From the lesson.'),
+ma(0,'Match the word with its meaning.',[['furnace','very hot oven'],['floral','with flowers'],['pride','a happy feeling about good work'],['clinking','sound of glass']],'New words.'),
+or(1,'Make a bangle in order.',['Heat the glass','Shape the soft glass','Add colour and design','Cool it','Send it to the shop'],'Hot to cool.'),
+or(3,'Put the story in order.',['Ananya finishes school','She tries new designs','Ravi sees their beauty','They make a Diwali collection','Women wear the bangles with joy'],'Beginning to end.'),
+so(2,'Old or new design?',['Traditional','Modern'],['peacock pattern','mango pattern'],['zigzag lines','triangles and squares'],'Ananya used both.'),
+cr(0,'Bangles crossword',[["GLASS","It breaks if it falls"],["BANGLE","Worn on the wrist"],["HEAT","A furnace gives it"],["DESIGN","A pattern"]],'Shine and sparkle!')]);
+
+cap('w40','Seasons and festivals','ऋतू आणि सण, धड्याचे प्रश्न','155–160',[
+S('Six seasons',['India has six seasons, about two months each: <b>Vasanta</b> (spring), <b>Grishma</b> (summer), <b>Varsha</b> (monsoon), <b>Sharad</b> (autumn), <b>Hemant</b> (pre-winter), <b>Shishir</b> (winter).'],'वसंत, ग्रीष्म, वर्षा, शरद, हेमंत, शिशिर: सहा ऋतू.',()=>svg('Wheel of the six seasons',210,`${[['Vasanta','spring','#ffc9e0'],['Grishma','summer','#ffd978'],['Varsha','rain','#8fc7ff'],['Sharad','autumn','#ffc08a'],['Hemant','cool','#cfe8c4'],['Shishir','winter','#dfe6ff']].map(([n,e,c],i)=>{const a=(i*60-90)*Math.PI/180,b=a+Math.PI/3,m=a+Math.PI/6;return`<path d="M200 105L${200+100*Math.cos(a)} ${105+100*Math.sin(a)}A100 100 0 0 1 ${200+100*Math.cos(b)} ${105+100*Math.sin(b)}z" fill="${c}" stroke="${K}" stroke-width="3"/>${tx(200+64*Math.cos(m),104+66*Math.sin(m),n,{z:14})}${tx(200+64*Math.cos(m),119+66*Math.sin(m),e,{z:12})}`}).join('')}`,'#fff')),
+S('Different in each place',['Winter in Kashmir brings snow, but in Kerala it is only a little cooler. The monsoon is heavy in Assam and light in Rajasthan. It depends on the <b>height</b>, on the <b>sea</b> and on how far north the place is.'],'काश्मीरचा आणि केरळचा हिवाळा वेगळा. उंची, समुद्र आणि जागा यावर अवलंबून.'),
+S('Crops and festivals',['Kharif crops such as <b>rice</b> and bajra grow in the rains. Rabi crops such as <b>wheat</b> and gram grow in winter.','Festivals follow the seasons: <b>Makar Sankranti</b> and Pongal in winter, <b>Holi</b> in spring, <b>Gudi Padwa</b> for the new year, <b>Diwali</b> after the autumn harvest.'],'खरीप: भात, बाजरी. रब्बी: गहू, हरभरा. सण ऋतूंशी जोडलेले: संक्रांत, होळी, गुढीपाडवा, दिवाळी.',tab('Festivals and seasons',[['Festival','Season'],['Makar Sankranti','winter'],['Holi','spring'],['Gudi Padwa','new year in spring'],['Diwali','autumn harvest']])),
+S('Nature gives signs',['Ants carry their eggs to higher ground: <b>rain</b> is near. In Odisha farmers listen for the koel. At Nag Panchami people show respect to snakes, which leave their flooded holes in the monsoon.'],'मुंग्या अंडी उंचावर नेतात = पाऊस जवळ. निसर्ग खुणा देतो.')],
+'Ask your grandparents: were the seasons different when they were young? Write two differences.',[
+mc(0,'How many seasons do we have in the Indian calendar?',['6','3','4','12'],'About two months each.'),
+fl(0,'Vasanta is the season of ___.','spring','Flowers bloom.'),
+fl(0,'The rainy season is called ___.','Varsha|monsoon','It comes after Grishma.'),
+mc(1,'Where does it snow in winter?',['Kashmir','Kerala','Goa','Chennai'],'It is high and far in the north.'),
+fl(1,'The monsoon is very heavy in Assam but light in ___. (a desert state)','Rajasthan','The Thar is there.'),
+mc(2,'Which crop grows in winter in Maharashtra?',['Wheat','Rice','Bajra','Mango'],'A rabi crop.'),
+fl(2,'Gudi Padwa is the Marathi new ___.','year','In the month of Chaitra.'),
+mc(3,'Ants carry their eggs to higher ground. What does it tell us?',['Rain is near','It will be hot','It is night','Winter has come'],'They save them from water.'),
+ma(2,'Match the festival with its season.',[['Holi','spring'],['Makar Sankranti','winter'],['Ganeshotsav','rainy season'],['Diwali','autumn harvest']],'Festivals follow nature.'),
+ma(0,'Match the Indian name with the season.',[['Grishma','summer'],['Varsha','monsoon'],['Sharad','autumn'],['Shishir','winter']],'Learn both names.'),
+or(0,'Put the seasons in order from spring.',['Vasanta','Grishma','Varsha','Sharad','Hemant','Shishir'],'Then Vasanta again.'),
+so(2,'Grows in the rains or in winter?',['Rains','Winter'],['rice','bajra'],['wheat','gram','mustard'],'Kharif or rabi?'),
+ju(3,'Unscramble: the winds and rain from June to September.','MONSOON','Farmers wait for it.'),
+cr(2,'Seasons crossword',[["HOLI","The festival of colours"],["WHEAT","Chapati is made from it"],["RICE","It needs a lot of water"],["SNOW","White and cold, in Kashmir"]],'Six seasons, many joys.')]);
+
+cap('m54','Jumping games and common factors','उड्यांचे खेळ, सामाईक अवयव','167–168',[
+S('Mowgli’s path',['Mowgli jumps by 2 from 0. He meets friends on 4, 12, 14 and 50, because 2 <b>divides</b> all these numbers.','2 is a <b>common factor</b> of 4, 12, 14 and 50.'],'2 च्या उड्यांनी 4, 12, 14, 50 वर पोहोचतो. 2 हा त्यांचा सामाईक अवयव.'),
+S('Common factors of 24 and 36',['24: <b>1, 2, 3, 4, 6</b>, 8, <b>12</b>, 24. 36: <b>1, 2, 3, 4, 6</b>, 9, <b>12</b>, 18, 36.','Common: 1, 2, 3, 4, 6, 12. Jumps of any of these reach both.'],'दोन्हींचे अवयव लिही आणि सारखे निवड: 1, 2, 3, 4, 6, 12.',()=>svg('Venn picture of factors of 24 and 36',180,`<circle cx="150" cy="88" r="78" fill="#8fb6ff" opacity=".7" stroke="${K}" stroke-width="3"/><circle cx="250" cy="88" r="78" fill="#ffd978" opacity=".7" stroke="${K}" stroke-width="3"/>${tx(104,82,'8')}${tx(108,116,'24')}${tx(200,62,'1  2')}${tx(200,92,'3  4')}${tx(200,122,'6  12')}${tx(296,72,'9')}${tx(296,98,'18')}${tx(296,124,'36')}${tx(38,24,'of 24',{z:15})}${tx(362,24,'of 36',{z:15})}${tx(200,176,'common',{z:13})}`,'#fff')),
+S('1 is always there',['1 and the number itself are factors of every number. Two <b>neighbours</b> such as 12 and 13 have only 1 in common.'],'1 प्रत्येक संख्येचा अवयव. लागोपाठच्या संख्यांत (12, 13) फक्त 1 सामाईक.'),
+S('True or false?',['“Factors of even numbers must be even.” <b>False</b>: 3 is a factor of 12. “Factors of odd numbers are never even.” <b>True</b>. “0 can be a factor of a number.” <b>False</b>: we cannot divide by 0.'],'विधान तपासायला एक उदाहरण पुरतं: 12 चा अवयव 3 विषम आहे, म्हणून पहिलं खोटं.')],
+'Draw a path of 40 squares. Hide friends on 12, 18 and 30. Which jumps from 0 reach all three?',[
+G(()=>{const [a,b,l]=pick([[12,16,4],[8,12,4],[12,15,3],[20,5,5],[9,21,3],[6,27,3],[24,36,12],[4,16,4]]);return fl(1,`The biggest common factor of ${a} and ${b} is ___`,l,'Write the factors of both.')}),
+G(()=>{const s=rnd(3,7),k=rnd(4,9),ok=Math.random()<.5,n=s*k+(ok?0:1);return mc(0,`Jumping by ${s} from 0, do you land on ${n}?`,[ok?'Yes':'No',ok?'No':'Yes','Only at night'],`${s} × ${k} = ${s*k}`)}),
+G(()=>{const s=pick([4,6,8]),k=rnd(5,12);return fl(0,`How many jumps of ${s} take you from 0 to ${s*k}? ___`,k,`${s*k} ÷ ${s}`)}),
+mc(1,'Which is NOT a common factor of 24 and 36?',['8','6','4','12'],'8 does not divide 36.'),
+fl(2,'The only common factor of 12 and 13 is ___.','1|one','They are neighbours.'),
+fl(2,'Every number has 1 and the number ___ as factors.','itself','7 = 1 × 7'),
+mc(3,'“Factors of even numbers must be even.” Which shows that it is false?',['3 is a factor of 12','2 is a factor of 12','4 is a factor of 8','6 is a factor of 12'],'An odd factor of an even number.'),
+mc(3,'Which jump reaches 21 and also 35?',['7','5','3','2'],'7 × 3 and 7 × 5'),
+ma(1,'Match the pair with its biggest common factor.',[['12 and 16','4'],['3 and 5','1'],['20 and 5','5'],['18 and 27','9']],'List the factors.'),
+ma(0,'Which jump reaches both numbers?',[['14 and 21','7'],['10 and 25','5'],['9 and 6','3'],['22 and 33','11']],'Common factor.'),
+or(1,'Find the common factors of 12 and 18.',['Write the factors of 12','Write the factors of 18','Circle the same numbers','1, 2, 3, 6'],'Then the biggest is 6.'),
+so(3,'True or false?',['True','False'],['1 is a factor of every number','5 is a factor of 45'],['0 is a factor of 8','All factors of 15 are even','9 is a factor of 21'],'Test with an example.'),
+ju(1,'Unscramble: shared by both numbers.','COMMON','A factor of 24 and of 36.'),
+cr(0,'Jungle crossword',[["BEAR","Baloo is one"],["SNAKE","Kaa is one"],["PATH","Mowgli jumps along it"],["STEP","A jump of one …"]],'Jump with the jungle!')],
+{r:[['सामाईक अवयव','divides both numbers'],['उड्या','you land on a number if the jump is its factor'],['लागोपाठ संख्या','only common factor is 1']]});
+
+cap('e41','Answers and punctuation','प्रश्नोत्तरं, विरामचिन्हं','123–124',[
+S('Answer with details',['“How did Ananya help Ravi?” → “Ananya helped Ravi <b>by</b> making new designs with flowers and shapes.” Use <b>by + -ing</b> to tell how.'],'How चं उत्तर: by + -ing: by making new designs.'),
+S('Capital letters',['Begin every sentence with a capital letter. Names of people, places, days and festivals too: <b>R</b>avi, <b>F</b>irozabad, <b>M</b>onday, <b>D</b>iwali. And always <b>I</b>.'],'वाक्याची सुरुवात, नावं, गावं, वार, सण आणि I: नेहमी कॅपिटल.'),
+S('Marks at work',['<b>.</b> ends a statement. <b>?</b> ends a question. <b>!</b> shows a strong feeling. <b>,</b> separates things in a list. <b>’</b> shows who owns: Ananya’s designs.'],'. ? ! , ’ यांचं काम ओळख. Ananya’s = अनन्याचे.',tab('Marks and their work',[['Mark','Example'],['.','The glass is hot.'],['?','Did Ravi like it?'],['!','How beautiful!'],[',','red, blue, green'],['’','Ravi’s workshop']])),
+S('Word web',['Write a word in the middle and add words that you think of: <b>festival</b> → joy, lights, sweets, family. A word web gives you ideas for a paragraph.'],'मधे एक शब्द आणि भोवती सुचणारे शब्द: लिहायला कल्पना मिळतात.',()=>svg('Word web for festival',170,`${[[70,36,'joy'],[330,36,'lights'],[70,136,'sweets'],[330,136,'family']].map(([x,y,t],i)=>`<path d="M200 86L${x} ${y}" stroke="${K}" stroke-width="3"/><ellipse cx="${x}" cy="${y}" rx="52" ry="24" fill="${PAL[i%PAL.length]}" stroke="${K}" stroke-width="3"/>${tx(x,y+6,t,{z:16})}`).join('')}<ellipse cx="200" cy="86" rx="70" ry="30" fill="${SUN}" stroke="${K}" stroke-width="3"/>${tx(200,92,'festival',{z:19})}`,'#fff'))],
+'Make a word web for “school”. Then write four sentences with it, using . ? ! and a comma.',[
+mc(0,'How did Ananya help her father?',['By making new designs','By closing the shop','By buying glass','By sleeping late'],'by + -ing'),
+fl(0,'Ravi made bangles by ___ the glass. (heat)','heating','by + -ing'),
+mc(1,'Which sentence is correct?',['On Diwali night, Firozabad was full of lights.','on diwali night, firozabad was full of lights.','On diwali night, firozabad was full of lights.','On Diwali Night, firozabad Was full of lights.'],'Festival and town.'),
+fl(1,'Write this name correctly: ananya → ___','Ananya','A capital A.'),
+mc(2,'Which mark ends “Did the customers love the bangles”?',['?','.',',','!'],'It is a question.'),
+mc(2,'Which sentence needs an exclamation mark?',['What a lovely bangle','She is ten years old','Where is the shop','He heats the glass'],'A strong feeling.'),
+fl(2,'“We bought lamps, sweets and flowers.” The mark after “lamps” is a ___.','comma','It separates things in a list.'),
+mc(3,'Which word fits a word web for “bangle”?',['wrist','thunder','engine','desert'],'Where do we wear it?'),
+ma(2,'Match the sentence with its last mark.',[['Where do you live','?'],['I live in Pune','.'],['Hurrah, we won','!'],['red … blue and green (in a list)',',']],'Read it aloud.'),
+ma(3,'Match the word with its web.',[['desk, teacher, bell','school'],['lamp, sweets, rangoli','Diwali'],['machine, worker, smoke','factory'],['play, share, laugh','friend']],'What do they belong to?'),
+or(3,'Turn a word web into writing.',['Choose a word','Write ideas around it','Pick the best ideas','Write sentences','Check the marks'],'Ideas first.'),
+so(1,'Capital letter or not?',['Capital','Small'],['name of a town','name of a festival','the word I'],['a fruit','an animal'],'Names are special.'),
+ju(2,'Unscramble: “Where are you?” is one.','QUESTION','It ends with a ?'),
+cr(3,'Festival crossword',[["LIGHTS","They glow at Diwali"],["SWEETS","Laddu and barfi"],["FAMILY","Parents, children, grandparents"],["JOY","Great happiness"]],'Mark it right!')]);
+
+cap('w41','The blue planet and travelling birds','निळा ग्रह, प्रवासी पक्षी','161–165',[
+S('Our home from space',['From space the Earth looks like a small <b>blue</b> ball. Astronauts see land, sea and clouds, but <b>no lines</b> between countries.','<b>Rakesh Sharma</b> was the first Indian in space (1984). <b>Shubhanshu Shukla</b> was the first Indian on the International Space Station (2025).'],'अंतराळातून देशांच्या सीमा दिसत नाहीत. राकेश शर्मा पहिले भारतीय अंतराळवीर; शुभांशू शुक्ला अंतराळ स्थानकावरचे पहिले भारतीय.',()=>svg('Earth seen from space',170,`${[[40,30],[90,130],[330,26],[360,120],[300,150],[60,80],[130,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#fff"/>`).join('')}<circle cx="200" cy="85" r="66" fill="${SEA}" stroke="#bfe8ff" stroke-width="4"/><path d="M168 40q34 -14 52 4q10 22 -8 34q-6 26 -20 24q-8 -20 -26 -26q-14 -20 2 -36z" fill="${GRN}"/><path d="M232 92q24 -6 26 10q-6 22 -22 20q-12 -14 -4 -30z" fill="${GRN}"/><path d="M146 104q30 -10 56 4M196 58q26 -8 50 2" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>${em(344,72,'🛰️',34)}`,'#141a3c')),
+S('Your address on the Earth',['House → street → village or city → district → state → India → <b>Earth</b>. The smallest place comes first.','All the oceans are <b>joined</b> to one another.'],'पत्ता: घर → रस्ता → गाव → जिल्हा → राज्य → भारत → पृथ्वी. सगळे महासागर जोडलेले.'),
+S('Rosy starlings',['Every winter pink and black <b>rosy starlings</b> fly thousands of kilometres from southern Russia, Mongolia and nearby lands to warm India. They eat <b>locusts</b> and grasshoppers and so help the farmers.','They need no passport!'],'भोरड्या (rosy starling) हिवाळ्यात रशिया-मंगोलियातून भारतात येतात आणि टोळ खाऊन शेतकऱ्यांना मदत करतात.',flow('The journey of the starling',[['❄️','Cold lands|in the north'],['🐦','Long|flight'],['🌞','Warm|India'],['🦗','Eats|locusts']])),
+S('Why do birds migrate?',['They look for <b>food</b>, <b>warmth</b> and a safe place for their young. The bar-headed goose flies over the Himalayas. Flamingos come to Mumbai.','If we destroy lakes and trees, they lose their resting places.'],'अन्न, ऊब आणि सुरक्षित जागेसाठी पक्षी स्थलांतर करतात. मुंबईत फ्लेमिंगो येतात.')],
+'Look for winter visitors near a lake or field. Draw one bird and find out where it comes from.',[
+mc(0,'What did the astronauts NOT see from space?',['Borders between countries','Clouds','Seas','Land'],'The Earth looks like one home.'),
+fl(0,'The first Indian to go into space was Rakesh ___.','Sharma','In 1984.'),
+mc(1,'Which is the biggest?',['Earth','India','Maharashtra','Pune'],'All the others are on it.'),
+fl(1,'My village is in a district, and the district is in a ___.','state','Maharashtra, for example.'),
+mc(2,'When do rosy starlings come to India?',['In winter','In May','On Mondays','Never'],'To escape the cold.'),
+fl(2,'Rosy starlings help farmers by eating ___.','locusts|grasshoppers|insects|pests','These insects damage the crop.'),
+mc(3,'Why do birds migrate?',['For food, warmth and safety','For fun only','To see cities','Because the wind pushes them'],'Three good reasons.'),
+fl(3,'Pink ___ visit the wetlands of Mumbai in winter.','flamingos|flamingoes|flamingo','Long legs, curved beak.'),
+ma(0,'Match the name with the fact.',[['Rakesh Sharma','first Indian in space'],['Shubhanshu Shukla','first Indian on the space station'],['Earth','the blue planet'],['globe','model of the Earth']],'Look up!'),
+ma(3,'Match the visitor with its home.',[['rosy starling','Russia, Mongolia'],['Siberian crane','Siberia'],['bar-headed goose','beyond the Himalayas'],['peacock','stays in India']],'Who travels?'),
+or(1,'From small to big.',['house','village','district','state','India','Earth'],'Your address in the universe.'),
+so(2,'Moves freely across borders or needs permission?',['Moves freely','Needs permission'],['clouds','birds','ocean water'],['a traveller','a truck with goods'],'Nature has no borders.'),
+ju(2,'Unscramble: insects that eat whole fields.','LOCUSTS','Starlings love them.'),
+cr(0,'Planet crossword',[["EARTH","Our home"],["BLUE","The colour of our planet from space"],["OCEAN","All of them are joined"],["BIRD","It has wings and feathers"]],'One Earth, one home.')]);
+
+cap('m55','Numbers that divide by 2, 5 and 10','2, 5 आणि 10 ने भाग जाणाऱ्या संख्या','169–170',[
+S('Look at the last digit',['By <b>2</b>: the last digit is 0, 2, 4, 6 or 8. By <b>5</b>: it is 0 or 5. By <b>10</b>: it is 0.','You need not divide at all!'],'2 ने: शेवटी 0, 2, 4, 6, 8. 5 ने: 0 किंवा 5. 10 ने: 0.',tab('Look at the last digit',[['Divides by','Last digit'],['2','0, 2, 4, 6, 8'],['5','0, 5'],['10','0']])),
+S('Sorting numbers',['38 → only by 2. 45 → only by 5. 90 → by 2, by 5 and by 10.','A number that divides by 2 <b>and</b> by 5 always divides by <b>10</b>.'],'2 ने आणि 5 ने भाग जाणारी संख्या 10 नेही भागली जाते.',()=>svg('Sorting numbers by 2, 5 and both',180,`<circle cx="146" cy="88" r="80" fill="#8fb6ff" opacity=".7" stroke="${K}" stroke-width="3"/><circle cx="254" cy="88" r="80" fill="#ffd978" opacity=".7" stroke="${K}" stroke-width="3"/>${tx(108,64,'22')}${tx(98,96,'38')}${tx(112,128,'56')}${tx(200,66,'30')}${tx(200,96,'40')}${tx(200,126,'90')}${tx(296,64,'25')}${tx(302,96,'45')}${tx(290,128,'75')}${tx(34,24,'by 2',{z:16})}${tx(366,24,'by 5',{z:16})}${tx(200,176,'by 10',{z:13})}`,'#fff')),
+S('Why does it work?',['Every number is tens and ones: 87 = 80 + 7. The tens always divide by 2, by 5 and by 10. So only the <b>ones</b> decide.'],'दशक नेहमी 2, 5, 10 ने भागले जातात, म्हणून फक्त एकक अंक बघायचा.'),
+S('Use it',['Can ₹85 be paid with only ₹10 notes? 85 ends in 5: <b>no</b>. With ₹5 coins? <b>Yes</b>, 17 coins.','To avoid number 25 and reach 30, jump by 2, 3 or 6, because these do not divide 25.'],'85 रुपये फक्त 10 च्या नोटांनी देता येत नाहीत, पण 5 च्या 17 नाण्यांनी येतात.')],
+'Look at 10 vehicle numbers. Which divide by 2, by 5 and by 10?',[
+G(()=>{const n=rnd(12,99)*10;return mc(0,`${n} divides by …`,['2, 5 and 10','only 2','only 5','none of them'],'It ends in 0.')}),
+G(()=>{const n=rnd(3,99)*10+5;return mc(1,`${n} divides by …`,['5 but not 2','2 but not 5','2 and 5','10'],'It ends in 5.')}),
+G(()=>{const n=rnd(3,99)*10+pick([2,4,6,8]);return mc(1,`Which is true for ${n}?`,['It divides by 2 but not by 5','It divides by 5','It divides by 10','It divides by none of 2, 5, 10'],'Look at the last digit.')}),
+G(()=>{const n=rnd(5,40)*5;return fl(3,`₹${n} in ₹5 coins: ___ coins`,n/5,`${n} ÷ 5`)}),
+fl(0,'A number that divides by 10 always ends in ___.','0|zero','Like 90 or 340.'),
+fl(1,'If a number divides by 2 and by 5, it also divides by ___.','10|ten','2 × 5'),
+fl(2,'To check 87 for 2, 5 or 10, look only at the digit in the ___ place.','ones|units|one','The tens always divide.'),
+mc(2,'Why do the tens not matter?',['10 divides by 2, 5 and 10','Tens are small','Tens are always odd','They are on the left'],'80 = 8 × 10'),
+ma(0,'Match the number with what divides it.',[['34','2 only'],['95','5 only'],['70','2, 5 and 10'],['63','none of 2, 5, 10']],'Last digit!'),
+ma(3,'Match the amount with the notes or coins you can use alone.',[['₹60','₹10 notes'],['₹35','₹5 coins'],['₹14','₹2 coins'],['₹11','₹1 coins']],'Which one divides it?'),
+so(1,'Divides by 5 or not?',['Yes','No'],['25','90','115'],['52','78','501'],'0 or 5 at the end.'),
+or(1,'Order the numbers that divide by 10.',['40','90','120','300'],'Small to big.'),
+ju(2,'Unscramble: 0 to 9, each one is a …','DIGIT','Look at the last one.'),
+cr(0,'Divide crossword',[["ZERO","The last digit of 90"],["EVEN","It divides by 2"],["FIVE","25 ÷ 5"],["COIN","Round money"]],'One look is enough.')],
+{r:[['2 ने','last digit 0, 2, 4, 6, 8'],['5 ने','last digit 0 or 5'],['10 ने','last digit 0']]});
+
+cap('a14','Feelings in music, and musicians who inspire','संगीतातल्या भावना, आवडता कलाकार','124–130',[
+S('Music moves us',['We tap our feet, nod our heads, sway. A baby and even some animals respond to music. Close your eyes, listen for 3 minutes and move as you like.'],'संगीत ऐकताना पाय ठेका धरतात. डोळे मिटून ऐक आणि मनासारखं हल.'),
+S('Which music for which scene?',['In the story of <b>the monkey and the crocodile</b>: sweet flute when they become friends, slow and low sounds when the danger comes, a quick drum when the monkey jumps to safety.'],'माकड आणि मगर: मैत्रीला बासरी, धोक्याला संथ खालचे सूर, सुटकेला वेगवान ढोलकी.',flow('Music for a story',[['🐒','Friends:|flute'],['🐊','Danger:|slow, low'],['💡','Clever idea:|quick bells'],['🌳','Safe:|happy drum']])),
+S('Why does it feel so?',['<b>Tempo</b> (fast or slow), <b>pitch</b> (high or low), the <b>instruments</b> and how loud it is: all of these change the feeling. Fast and loud feels joyful, slow and soft feels calm or sad.'],'वेग (tempo), उंची (pitch), वाद्यं आणि मोठा-लहान आवाज यांनी भावना बदलते.',tab('Music and feeling',[['Music','Feeling'],['fast, with drums','joy, energy'],['slow, soft flute','calm'],['slow, low notes','sadness or fear'],['loud drums, trumpet','courage']])),
+S('They did not give up',['<b>D. K. Pattammal</b> sang patriotic songs in the freedom struggle and was the first woman to sing Ragam Thanam Pallavi on stage. <b>Purna Das Baul</b> took the songs of Bengal’s Bauls to the world.','In Maharashtra: Lata Mangeshkar, Pandit Bhimsen Joshi.'],'डी. के. पट्टम्माळ, पूर्ण दास बाऊल; आपल्याकडे लता मंगेशकर, पं. भीमसेन जोशी.')],
+'Choose a singer or player whom you love. Find out: when did they begin, what was hard, what did they achieve?',[
+mc(0,'What do people often do when they hear a beat?',['Tap their feet','Fall down','Close the door','Write a sum'],'The body answers.'),
+fl(0,'We nod our heads to the ___ of the music.','rhythm|beat','Steady and regular.'),
+mc(1,'Which music suits danger?',['Slow, low notes','Happy bells','A birthday song','A lullaby'],'It makes us tense.'),
+fl(1,'The clever monkey said that he had left his ___ in the tree.','heart','And he was saved.'),
+mc(2,'What does tempo mean?',['How fast or slow the music is','How old it is','Who sings it','The name of the raga'],'Fast tempo, slow tempo.'),
+fl(2,'A flute has a high ___, and a big drum has a low one.','pitch|sound','High or low.'),
+mc(3,'Who was the first woman to sing Ragam Thanam Pallavi on stage?',['D. K. Pattammal','Lata Mangeshkar','Janaki Ammal','Sarojini Naidu'],'A great Carnatic singer.'),
+fl(3,'Purna Das Baul sings the songs of the Bauls of ___.','Bengal|West Bengal','With an ektara.'),
+ma(2,'Match the music with the feeling.',[['fast drums','joy'],['soft lullaby','sleepy and calm'],['marching band','courage'],['slow sad violin','sorrow']],'How does it feel?'),
+ma(3,'Match the artist with the art.',[['Bhimsen Joshi','Hindustani singing'],['D. K. Pattammal','Carnatic singing'],['Purna Das','Baul songs'],['Zakir Hussain','tabla']],'All worked hard for years.'),
+or(1,'Order the story of the monkey and the crocodile.',['The monkey gives fruit to the crocodile','They become friends','The crocodile’s wife wants the monkey’s heart','The monkey says his heart is in the tree','The monkey jumps to safety'],'Brain beats strength.'),
+so(2,'Calm or exciting?',['Calm','Exciting'],['lullaby','soft flute'],['dhol','Lezim music','dance song'],'Slow or fast?'),
+ju(0,'Unscramble: it hears music.','EAR','You have two of them.'),
+cr(1,'Music crossword',[["FLUTE","Krishna played it"],["DRUM","You beat it"],["SONG","You sing it"],["TEMPO","Speed of the music"]],'Feel the music.')]);
+
+cap('w42','Yoga and chilli: two world travellers','योग आणि मिरचीचा जगप्रवास','166–167',[
+S('Yoga goes out',['People in India have practised <b>yoga</b> for thousands of years. Teachers and travellers took it to other lands. Today it is done almost everywhere.','<b>21 June</b> is the International Day of Yoga, declared by the United Nations in 2014.'],'योग भारतातून जगभर गेला. 21 जून: आंतरराष्ट्रीय योग दिन.'),
+S('Chilli comes in',['Can you think of Indian food without chilli? But chilli plants once grew only in <b>South America</b>! Traders from <b>Portugal</b> brought them to India 400 to 500 years ago.'],'मिरची मूळची दक्षिण अमेरिकेची. पोर्तुगीजांनी 400-500 वर्षांपूर्वी भारतात आणली.',flow('The journey of the chilli',[['🌎','South|America'],['⛵','Portuguese|ships'],['🇮🇳','India'],['🍛','In every|kitchen']])),
+S('Before chilli',['What made our food hot before that? <b>Black pepper</b>! Indian pepper and cardamom were so precious that traders came from far away. Pepper was called “black gold”.'],'आधी तिखटासाठी काळी मिरी. तिला “काळं सोनं” म्हणायचे.'),
+S('Who came from where?',['Potato, tomato, peanut, cashew and maize also came from the Americas. From India mangoes, bananas, rice and spices went out to the world.','Food is a traveller!'],'बटाटा, टोमॅटो, शेंगदाणे, काजू, मका बाहेरून आले; आंबा, तांदूळ, मसाले भारतातून गेले.',cards('Foods that came to India',[['🥔','potato'],['🍅','tomato'],['🥜','peanut'],['🌶️','chilli'],['🌽','maize'],['🍍','pineapple']]))],
+'Look at your lunch. Which things came from other lands long ago? Which are Indian?',[
+mc(0,'When is the International Day of Yoga?',['21 June','15 August','5 June','14 November'],'Since 2015 people do yoga together.'),
+fl(0,'Yoga was born in ___.','India','Thousands of years ago.'),
+mc(1,'Where did chilli plants grow first?',['South America','India','China','Russia'],'Far across the ocean.'),
+fl(1,'Traders from ___ brought chillies to India.','Portugal','They came by ship to Goa.'),
+mc(2,'What made Indian food hot before chilli?',['Black pepper','Tomato','Salt','Sugar'],'Black gold.'),
+fl(2,'Black pepper was so precious that it was called black ___.','gold','Traders came from far for it.'),
+mc(3,'Which of these also came from the Americas?',['Potato','Mango','Sugarcane','Rice'],'Imagine vada pav without it!'),
+fl(3,'Mangoes went from ___ to other parts of the world.','India','The king of fruits.'),
+ma(3,'Match the dish with the ingredient from far away.',[['batata vada','potato'],['pav bhaji','tomato'],['chikki','peanut'],['popcorn','maize']],'What would we do without them?'),
+ma(0,'Match the date with the day.',[['21 June','Yoga Day'],['5 June','Environment Day'],['15 August','Independence Day'],['14 November','Children’s Day']],'Days to remember.'),
+or(1,'Order the journey of the chilli.',['It grows in South America','Portuguese travellers find it','Ships carry it to India','Farmers grow it here','It enters every kitchen'],'A long way to your plate.'),
+so(3,'Came to India or went out from India?',['Came to India','Went out from India'],['potato','chilli','tomato'],['yoga','mango'],'In or out?'),
+ju(2,'Unscramble: a small green pod that smells sweet in tea and sheera.','CARDAMOM','We call it velchi.'),
+cr(1,'Traveller crossword',[["CHILLI","Red and hot"],["PEPPER","Small black hot balls"],["SHIP","It carried spices over the sea"],["POTATO","It is in every vada pav"]],'Food travels the world.')]);
+
+cap('e42','Past perfect: which came first?','past perfect tense','125–126',[
+S('Two actions in the past',['Two things happened. One was finished <b>before</b> the other. For the first action use <b>had + third form</b>: “When we reached the hall, the film <b>had started</b>.”','First the film started, then we reached.'],'भूतकाळात दोन गोष्टी. आधी घडलेलीला had + तिसरं रूप.',()=>svg('Timeline: the film started, then we reached',120,`${seg('M30 62H362',K,4)}<path d="M360 52l18 10l-18 10z" fill="${K}"/><circle cx="110" cy="62" r="11" fill="${RED}" stroke="${K}" stroke-width="3"/><circle cx="260" cy="62" r="11" fill="${BLU}" stroke="${K}" stroke-width="3"/>${tx(110,34,'1. had started',{z:16})}${tx(260,34,'2. reached',{z:16})}${tx(110,98,'had + third form',{z:14})}${tx(260,98,'simple past',{z:14})}`,'#fff')),
+S('Make it',['Subject + <b>had</b> + third form: She <b>had finished</b>. They <b>had eaten</b>. I <b>had gone</b>. <b>Had</b> is the same for all: I, you, he, she, we, they.','go–went–<b>gone</b>, eat–ate–<b>eaten</b>, write–wrote–<b>written</b>, see–saw–<b>seen</b>.'],'had सगळ्यांसाठी तेच. gone, eaten, written, seen ही तिसरी रूपं पाठ कर.',tab('Three forms',[['Today','Yesterday','with had'],['go','went','gone'],['eat','ate','eaten'],['write','wrote','written'],['see','saw','seen'],['finish','finished','finished']])),
+S('before, after, when',['“Shivangi <b>had finished</b> the portrait <b>before</b> I called.” “<b>After</b> he <b>had set</b> the table, the phone rang.”','The order in the sentence does not matter. Ask: what happened <b>first</b>?'],'वाक्यातला क्रम नाही, घडण्याचा क्रम बघ. आधी काय घडलं?'),
+S('Say it fast',['Tongue twisters train your mouth: “Red lorry, blue lorry.” “Green glass globes glow green.” Start slowly, then go faster.'],'जीभ वळवणारी वाक्यं: आधी हळू, मग भरभर.')],
+'Write three things that you had done before school began today. Use “had”.',[
+mc(0,'“When we reached the hall, the film had started.” What happened first?',['The film started','We reached the hall','Both together','Nothing'],'had shows the first action.'),
+fl(0,'For the action that happened first we use ___ + third form.','had','had finished, had gone'),
+fl(1,'The train had ___ when we reached the station. (go)','gone|left','go, went, gone'),
+fl(1,'She had ___ her lunch before the bell rang. (eat)','eaten','eat, ate, eaten'),
+mc(1,'Choose the correct sentence.',['They had finished the work before noon.','They had finish the work before noon.','They has finished the work before noon.','They had finishing the work before noon.'],'had + third form'),
+mc(2,'“The phone rang after Samar had set the table.” What came first?',['Samar set the table','The phone rang','Samar ate','Nobody knows'],'Look for had.'),
+fl(2,'I had switched off the TV ___ you rang the bell. (before / because)','before','First the TV, then the bell.'),
+mc(3,'Which one is a tongue twister?',['Green glass globes glow green.','I like tea.','The sky is blue.','He is my friend.'],'Many same sounds.'),
+ma(1,'Match the verb with its third form.',[['go','gone'],['write','written'],['see','seen'],['break','broken']],'Use them with had.'),
+ma(2,'Match the two parts.',[['The film had ended','when we reached the hall'],['She had locked the door','before she left the house'],['The rain had stopped','when we went out to play'],['He had eaten','so he was not hungry']],'First action, then second.'),
+or(2,'“When we went out, the rain had stopped.” Put the events in order.',['It was raining','The rain stopped','We went out to play'],'Think of real time.'),
+so(0,'First action or second?',['First action','Second action'],['had finished','had gone','had eaten'],['reached','called'],'had = first'),
+ju(3,'Unscramble: you try to say a tongue twister at this speed.','FASTER','Slow at first, then …'),
+cr(1,'Third forms crossword',[["GONE","go, went, …"],["SEEN","see, saw, …"],["EATEN","eat, ate, …"],["DONE","do, did, …"]],'Had it all!')]);
+
+cap('m56','Directions and the map of a room','दिशा आणि खोलीचा नकाशा','171–173',[
+S('Face the rising Sun',['Stand facing the rising Sun. In front is <b>east</b>. Behind you is <b>west</b>. Your left hand points to the <b>north</b> and your right hand to the <b>south</b>.'],'उगवत्या सूर्याकडे तोंड: समोर पूर्व, मागे पश्चिम, डावीकडे उत्तर, उजवीकडे दक्षिण.',()=>svg('Child facing the rising sun in the east',180,`${sun(350,86,24)}${em(200,104,'🧍',56)}${tx(290,62,'East')}${tx(60,94,'West')}${tx(200,26,'North')}${tx(200,170,'South')}<path d="M236 88H306M164 88H94M200 58V36M200 118V146" stroke="${RED}" stroke-width="4"/>`)),
+S('On a map',['On most maps <b>north is at the top</b>. Then east is on the right, south at the bottom and west on the left. Look for the arrow with N.','A <b>compass</b> needle always points north.'],'नकाशात वर उत्तर, उजवीकडे पूर्व, खाली दक्षिण, डावीकडे पश्चिम.'),
+S('Where is it?',['We tell the direction <b>from</b> somewhere. “The well is to the north of the green tent.” Then the green tent is to the <b>south</b> of the well!'],'दिशा कुठल्यातरी जागेपासून सांगतात. A हे B च्या उत्तरेला, तर B हे A च्या दक्षिणेला.'),
+S('A map of my room',['Draw the room as if you look down from the ceiling. Stand in the centre, mark the N arrow, and put the bed, door, window and table in the right direction.'],'छतावरून बघितल्यासारखी खोली काढ. मधे तू, आणि वस्तू योग्य दिशेला.',()=>svg('Map of a room with north arrow',190,`<rect x="70" y="14" width="230" height="160" fill="#fff3d1" stroke="${K}" stroke-width="5"/><rect x="82" y="26" width="60" height="90" fill="#8fb6ff" stroke="${K}" stroke-width="2"/>${tx(112,76,'bed',{z:15})}<rect x="222" y="26" width="66" height="38" fill="#ffd978" stroke="${K}" stroke-width="2"/>${tx(255,50,'table',{z:14})}<path d="M296 100V150" stroke="#fff" stroke-width="9"/>${tx(268,130,'door',{z:14})}<path d="M150 174H214" stroke="#7fd0ff" stroke-width="8"/>${tx(182,162,'window',{z:14})}${em(190,112,'🧍',34)}<path d="M350 100V44" stroke="${RED}" stroke-width="5"/><path d="M340 48l10 -20l10 20z" fill="${RED}"/>${tx(350,122,'N',{z:20})}`,'#fff'))],
+'At sunrise stand outside and find the four directions. Then draw a map of your room with the N arrow.',[
+mc(0,'You face the rising Sun. What is on your right?',['South','North','West','East'],'Left is north, right is south.'),
+fl(0,'The Sun rises in the ___.','east','And sets in the west.'),
+fl(0,'You face the rising Sun. Behind you is ___.','west','The opposite of east.'),
+mc(1,'Where is north on most maps?',['At the top','At the bottom','On the left','On the right'],'Look for the N arrow.'),
+fl(1,'On a map with north at the top, the right side is ___.','east','West is on the left.'),
+mc(1,'Which tool shows the north?',['Compass','Scale','Clock','Thermometer'],'Its needle always points there.'),
+mc(2,'The school is to the east of the temple. The temple is to the … of the school.',['west','east','north','south'],'The opposite direction.'),
+fl(2,'The well is north of the tent. The tent is ___ of the well.','south','Opposite.'),
+mc(3,'In our picture, in which corner is the bed?',['north-west','south-east','south-west','north-east'],'Up and to the left.'),
+ma(0,'Match the opposites.',[['north','south'],['east','west'],['up','down'],['left','right']],'Turn right round.'),
+ma(1,'On a map with north at the top, match the side.',[['top','north'],['bottom','south'],['right','east'],['left','west']],'Learn it by heart.'),
+or(3,'Make a map of your room.',['Draw the walls from above','Mark the N arrow','Draw the door and windows','Add the bed and table'],'Big things first.'),
+ju(1,'Unscramble: it shows the direction.','COMPASS','Sailors use it.'),
+cr(0,'Direction crossword',[["NORTH","The top of most maps"],["SOUTH","Opposite of north"],["EAST","The Sun rises there"],["WEST","The Sun sets there"]],'Never get lost!')],
+{r:[['उगवत्या सूर्याकडे तोंड','front E, back W, left N, right S'],['नकाशा','top N, right E, bottom S, left W']]});
+
+cap('p14','Daicholu: a game that builds your core','Daicholu','92–93',[
+S('The game in the circle',['Draw a big <b>circle</b>. All players stay inside. One is the <b>chaser</b>. The chaser moves on hands and feet along the circle and tries to touch the others with a <b>foot</b>.'],'मोठं वर्तुळ. पाठलाग करणारा हाता-पायांवर चालत पायाने इतरांना स्पर्श करतो.',()=>svg('Daicholu: players inside a circle and one chaser',190,`<ellipse cx="200" cy="96" rx="170" ry="84" fill="#cdeab8" stroke="${W}" stroke-width="6"/>${em(140,80,'🧒',34)}${em(210,66,'👧',34)}${em(270,96,'🧒',34)}${em(180,136,'👦',34)}<circle cx="86" cy="106" r="9" fill="${SKIN}"/><path d="M94 112L128 104L150 122M100 112L98 134M126 106L120 134" stroke="${RED}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${tx(96,158,'chaser',{z:15})}`)),
+S('Who is out?',['A player who is touched is <b>out</b> and leaves the circle. A player who steps <b>outside</b> the line is out too. The first one who was touched is the chaser in the next round.'],'स्पर्श झाला किंवा वर्तुळाबाहेर पाय गेला की बाद. पहिला बाद झालेला पुढचा पाठलाग करणारा.'),
+S('Your core muscles',['The <b>core</b> is the middle of the body: stomach, lower back and hips. About 29 muscles work together there. They keep you straight, balanced and steady.'],'core = पोट, कंबर, नितंब: सुमारे 29 स्नायू. तोल आणि ताठ बसण्यासाठी.',cards('Exercises for the core',[['🦀','crab walk'],['🚲','cycling|in the air'],['🧘','boat pose|Naukasana'],['🪵','plank']])),
+S('Play it safe',['Play on grass or soft ground. Touch, do <b>not</b> kick. Take off sharp things. To make it harder, take two chasers or let the chaser hop.'],'हिरवळीवर खेळ. हलका स्पर्श, लाथ नाही. अवघड करायला दोन पाठलाग करणारे.')],
+'Hold a plank for 10 seconds. Rest. Do it three times. Tomorrow try 12 seconds.',[
+mc(0,'Where must all players stay?',['Inside the circle','On the line','On a chair','Behind the chaser'],'Outside is out!'),
+fl(0,'The chaser touches the others with a ___.','foot|leg','While moving on hands and feet.'),
+mc(1,'You step outside the circle. What happens?',['You are out','You win','You become the teacher','Nothing'],'Watch the line.'),
+fl(1,'The player touched first becomes the ___ in the next round.','chaser','A new turn.'),
+mc(2,'Where are the core muscles?',['Stomach, lower back and hips','Fingers','Ears','Toes'],'The middle of the body.'),
+fl(2,'Core muscles help you to keep your ___ and not to fall.','balance','Stay steady.'),
+mc(3,'How should the chaser touch?',['Lightly','With a hard kick','With a stick','With a stone'],'It is a game, not a fight.'),
+fl(3,'To make the game harder, take ___ chasers.','two|2|more','Now you must look both ways!'),
+ma(2,'Match the exercise with the part it works most.',[['plank','stomach'],['squats','thighs'],['push-ups','arms and chest'],['calf raises','lower legs']],'The whole body gets stronger.'),
+ma(1,'Match the event with the result.',[['touched by the chaser','you are out'],['touched first of all','next chaser'],['nobody touched you','you play on'],['last player inside','winner']],'Know the rules.'),
+or(0,'Play Daicholu in order.',['Draw a big circle','Choose the chaser','The chaser begins to crawl','Players dodge and stay inside','The last one inside wins'],'Ready, steady, go!'),
+so(3,'Fair or unfair play?',['Fair','Unfair'],['leaving when you are out','helping a player who falls'],['pushing others out','kicking','hiding that you were touched'],'Play with honour.'),
+ju(1,'Unscramble: the round line where the game is played.','CIRCLE','Stay inside!'),
+cr(0,'Daicholu crossword',[["CRAWL","Move on hands and feet"],["CHASE","Run after someone"],["CORE","The strong middle of the body"],["FOOT","The chaser touches with it"]],'Strong core, strong player.')]);
